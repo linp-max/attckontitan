@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { publicAsset } from '../utils/publicAsset'
 
 const characters = [
   {
@@ -7,10 +8,9 @@ const characters = [
     affiliation: 'Legión de Reconocimiento',
     story: 'Impulsado por su deseo de libertad, deja la seguridad de las murallas para enfrentar el mundo exterior.',
     tag: 'Voluntad indomable',
-    position: '50% 50%',
+    position: '58% 50%',
     initials: 'EJ',
-    image: '/imagenes/eren.jpg',
-    aspectRatio: '736 / 1309',
+    image: publicAsset('imagenes/eren-upright.jpg'),
   },
   {
     name: 'Mikasa Ackerman',
@@ -18,10 +18,9 @@ const characters = [
     affiliation: 'Legión de Reconocimiento',
     story: 'Leal y decidida, su extraordinario talento en combate la convierte en una de las mejores soldados.',
     tag: 'Fuerza y lealtad',
-    position: '12% 50%',
+    position: '35% 50%',
     initials: 'MA',
-    image: '/imagenes/Mikasa.jpg',
-    aspectRatio: '736 / 1526',
+    image: publicAsset('imagenes/Mikasa-upright.jpg'),
   },
   {
     name: 'Armin Arlert',
@@ -29,10 +28,9 @@ const characters = [
     affiliation: 'Legión de Reconocimiento',
     story: 'Su curiosidad y capacidad para pensar de manera estratégica abren caminos cuando la fuerza no basta.',
     tag: 'Ingenio estratégico',
-    position: '88% 50%',
+    position: '54% 50%',
     initials: 'AA',
-    image: '/imagenes/armin.jpg',
-    aspectRatio: '736 / 1308',
+    image: publicAsset('imagenes/armin-upright.jpg'),
   },
   {
     name: 'Levi Ackerman',
@@ -42,8 +40,7 @@ const characters = [
     tag: 'Capitán de élite',
     position: '22% 52%',
     initials: 'LA',
-    image: '/imagenes/levi.jpg',
-    aspectRatio: '736 / 1308',
+    image: publicAsset('imagenes/levi.jpg'),
   },
   {
     name: 'Sasha Braus',
@@ -51,10 +48,9 @@ const characters = [
     affiliation: 'Legión de Reconocimiento',
     story: 'Exploradora valiente y optimista, conocida por su agilidad, su puntería y su gran amor por la comida.',
     tag: 'La chica patata',
-    position: '76% 48%',
+    position: '50% 50%',
     initials: 'SB',
-    image: '/imagenes/sasha.jpg',
-    aspectRatio: '736 / 1307',
+    image: publicAsset('imagenes/sasha-upright.jpg'),
   },
 ]
 
@@ -72,7 +68,7 @@ export default function Personajes() {
         <span className="topic-tag character-count">05 exploradores</span>
       </div>
       <div className="character-layout">
-        <div className="character-portrait" style={{ aspectRatio: selectedCharacter.aspectRatio }}>
+        <div className="character-portrait">
           <img
             src={selectedCharacter.image}
             alt={`Retrato de ${selectedCharacter.name}`}

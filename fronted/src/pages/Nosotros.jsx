@@ -1,3 +1,5 @@
+import { publicAsset } from '../utils/publicAsset'
+
 export default function Nosotros() {
   return (
     <article id="sobre-nosotros" className="glass-card intro-card about-card">
@@ -16,7 +18,7 @@ export default function Nosotros() {
         <span className="topic-tag">Desde 2009</span>
       </div>
       <div className="mini-feature">
-        <img src="/imagenes/nosotros.jpg" alt="" />
+        <img src={publicAsset('imagenes/nosotros.jpg')} alt="" />
         <div>
           <span className="eyebrow">Universo AOT</span>
           <strong>Personajes, historias y ediciones</strong>

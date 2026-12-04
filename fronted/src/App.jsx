@@ -8,6 +8,7 @@ import Nosotros from './pages/Nosotros'
 import Mision from './pages/mision'
 import Personajes from './pages/Personajes'
 import OriginMap from './components/OriginMap'
+import { publicAsset } from './utils/publicAsset'
 
 const gallery = [
   ['banner.jpg', 'Crónicas de Paradis', 'El mundo más allá de las murallas'],
@@ -18,14 +19,16 @@ const gallery = [
 
 const videos = [
   {
-    title: 'Tráiler de la temporada final',
-    category: 'ANIME · CRUNCHYROLL',
-    id: 'FRn6xXXF-7s',
+    title: 'Murallas de Paradis',
+    category: 'ESCENAS · LAS MURALLAS',
+    src: publicAsset('video/murallas.mp4'),
+    poster: publicAsset('imagenes/wall-maria-wall-rose.jpg'),
   },
   {
-    title: 'Attack on Titan 17 · Manga',
-    category: 'MANGA · KODANSHA USA',
-    id: 'rj-WLlzJf1k',
+    title: 'Personajes de la Legión',
+    category: 'ESCENAS · PERSONAJES',
+    src: publicAsset('video/personajes.mp4'),
+    poster: publicAsset('imagenes/personajes.jpg'),
   },
 ]
 
@@ -91,29 +94,35 @@ function SectionHeading({ eyebrow, title, detail }) {
 }
 
 function VideoPanel() {
+  const [videoError, setVideoError] = useState('')
+
   return (
     <aside className="video-panel glass-card" aria-labelledby="video-panel-title">
       <div className="video-panel-heading">
         <span className="eyebrow">ARCHIVO AUDIOVISUAL · AOT</span>
-        <h2 id="video-panel-title">Tráilers y Escenas <span>· Anime &amp; Manga</span></h2>
+        <h2 id="video-panel-title">Escenas <span>· Attack on Titan</span></h2>
       </div>
       <div className="video-list">
         {videos.map((video) => (
-          <article className="video-card" key={video.id}>
+          <article className="video-card" key={video.src}>
             <div className="video-frame">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+              <video
+                src={video.src}
+                poster={video.poster}
                 title={video.title}
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
+                controls
+                playsInline
+                preload="none"
+                onPlay={() => setVideoError('')}
+                onError={() => setVideoError(video.title)}
               />
             </div>
             <div className="video-caption">
               <span className="eyebrow">{video.category}</span>
               <strong>{video.title}</strong>
-              <a className="video-open" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">Abrir en YouTube <span aria-hidden="true">↗</span></a>
+              {videoError === video.title && (
+                <p className="video-load-error" role="status">No se pudo cargar este video. Comprueba tu conexión e inténtalo de nuevo.</p>
+              )}
             </div>
           </article>
         ))}
@@ -127,10 +136,11 @@ function VideoPanel() {
 
 function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
   const [playingVideos, setPlayingVideos] = useState({
-    'Crónicas de Paradis': true,
-    Personajes: true,
-    'Los nueve titanes': true,
+    'Crónicas de Paradis': false,
+    Personajes: false,
+    'Los nueve titanes': false,
   })
+  const [galleryVideoError, setGalleryVideoError] = useState('')
   const [contactForm, setContactForm] = useState({
     nombre: '',
     correo: '',
@@ -148,8 +158,18 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
     if (!video) return
 
     if (video.paused) {
-      video.play().catch(() => {})
-      setPlayingVideos((current) => ({ ...current, [title]: true }))
+      video.play()
+        .then(() => {
+          setGalleryVideoError('')
+          setPlayingVideos((current) => ({ ...current, [title]: true }))
+        })
+        .catch((error) => {
+          if (error.name !== 'NotAllowedError') {
+            console.error(`No se pudo reproducir el video "${title}".`, error)
+          }
+          setGalleryVideoError(title)
+          setPlayingVideos((current) => ({ ...current, [title]: false }))
+        })
     } else {
       video.pause()
       setPlayingVideos((current) => ({ ...current, [title]: false }))
@@ -184,7 +204,7 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
           <section id="inicio" className="hero hero-cinematic">
             <nav className="hero-rail" aria-label="Navegación rápida">
               <a className="hero-rail-logo" href="#inicio" aria-label="Attack on Titan, ir al inicio">
-                <img src="/imagenes/logo-attack-on-titan.png?v=2" alt="" />
+                <img src={`${publicAsset('imagenes/logo-attack-on-titan.png')}?v=2`} alt="" />
               </a>
               <span className="hero-rail-divider" />
               {heroNavigation.map((item) => (
@@ -233,7 +253,7 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
           </div>
           <div className="catalog-grid">
             <article className="catalog-feature glass-card">
-              <img src="/imagenes/wall-maria-wall-rose.jpg" alt="Murallas Maria, Rose y Sina" />
+              <img src={publicAsset('imagenes/wall-maria-wall-rose.jpg')} alt="Murallas Maria, Rose y Sina" />
               <div className="image-shade" />
               <div className="catalog-feature-copy">
                 <span className="topic-tag topic-tag-light">Legión de Reconocimiento</span>
@@ -249,11 +269,11 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
               ].map(([number, title, description, glyph]) => (
                 <article className="catalog-row glass-card" key={title}>
                   {title === 'Manga oficial' ? (
-                    <img className="catalog-glyph catalog-glyph-image" src="/imagenes/manga.jpg" alt="Ilustración de las alas de la libertad" />
+                    <img className="catalog-glyph catalog-glyph-image" src={publicAsset('imagenes/manga.jpg')} alt="Ilustración de las alas de la libertad" />
                   ) : title === 'Ediciones coleccionista' ? (
-                    <img className="catalog-glyph catalog-glyph-image" src="/imagenes/ediciones.png" alt="Ediciones coleccionistas de Attack on Titan" />
+                    <img className="catalog-glyph catalog-glyph-image" src={publicAsset('imagenes/ediciones.png')} alt="Ediciones coleccionistas de Attack on Titan" />
                   ) : title === 'Guías y novelas' ? (
-                    <img className="catalog-glyph catalog-glyph-image" src="/imagenes/novelass.png" alt="Novelas y guías de Attack on Titan" />
+                    <img className="catalog-glyph catalog-glyph-image" src={publicAsset('imagenes/novelass.png')} alt="Novelas y guías de Attack on Titan" />
                   ) : (
                     <span className="catalog-glyph">{glyph}</span>
                   )}
@@ -295,39 +315,66 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
               <article className={`gallery-card glass-card gallery-card-${index + 1}`} key={image}>
                 {title === 'Crónicas de Paradis' ? (
                   <video
-                    src="/video/murallas.mp4"
+                    src={publicAsset('video/murallas.mp4')}
+                    poster={publicAsset('imagenes/wall-maria-wall-rose.jpg')}
                     muted
                     loop
-                    autoPlay
                     playsInline
                     controls
-                    preload="auto"
+                    preload="none"
+                    onPlay={() => {
+                      setGalleryVideoError('')
+                      setPlayingVideos((current) => ({ ...current, [title]: true }))
+                    }}
+                    onPause={() => setPlayingVideos((current) => ({ ...current, [title]: false }))}
+                    onError={() => {
+                      setGalleryVideoError(title)
+                      setPlayingVideos((current) => ({ ...current, [title]: false }))
+                    }}
                     aria-label={title}
                   />
                 ) : title === 'Personajes' ? (
                   <video
-                    src="/video/personajes.mp4"
+                    src={publicAsset('video/personajes.mp4')}
+                    poster={publicAsset('imagenes/personajes.jpg')}
                     muted
                     loop
-                    autoPlay
                     playsInline
                     controls
-                    preload="auto"
+                    preload="none"
+                    onPlay={() => {
+                      setGalleryVideoError('')
+                      setPlayingVideos((current) => ({ ...current, [title]: true }))
+                    }}
+                    onPause={() => setPlayingVideos((current) => ({ ...current, [title]: false }))}
+                    onError={() => {
+                      setGalleryVideoError(title)
+                      setPlayingVideos((current) => ({ ...current, [title]: false }))
+                    }}
                     aria-label={title}
                   />
                 ) : title === 'Los nueve titanes' ? (
                   <video
-                    src="/video/titanes.mp4"
+                    src={publicAsset('video/titanes.mp4')}
+                    poster={publicAsset('imagenes/titan.jpg')}
                     muted
                     loop
-                    autoPlay
                     playsInline
                     controls
-                    preload="auto"
+                    preload="none"
+                    onPlay={() => {
+                      setGalleryVideoError('')
+                      setPlayingVideos((current) => ({ ...current, [title]: true }))
+                    }}
+                    onPause={() => setPlayingVideos((current) => ({ ...current, [title]: false }))}
+                    onError={() => {
+                      setGalleryVideoError(title)
+                      setPlayingVideos((current) => ({ ...current, [title]: false }))
+                    }}
                     aria-label={title}
                   />
                 ) : (
-                  <img src={`/imagenes/${image}`} alt={title} />
+                  <img src={publicAsset(`imagenes/${image}`)} alt={title} />
                 )}
                 <div className="image-shade" />
                 <span className="gallery-number">0{index + 1} / 04</span>
@@ -341,6 +388,9 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
                     <span aria-hidden="true">{playingVideos[title] ? 'Ⅱ' : '▶'}</span>
                     {playingVideos[title] ? 'Pausar' : 'Reproducir'}
                   </button>
+                )}
+                {galleryVideoError === title && (
+                  <p className="gallery-video-error" role="status">No se pudo cargar el video. Intenta reproducirlo de nuevo.</p>
                 )}
                 <div className="gallery-caption"><h3>{title}</h3><p>{description}</p></div>
               </article>
@@ -475,11 +525,11 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className="app" style={{ '--page-banner-image': `url("${publicAsset('imagenes/banner.jpg')}")` }}>
       {showSplash && (
         <div className="logo-splash" role="presentation" aria-hidden="true">
-          <img className="logo-splash-background" src="/imagenes/splash-attack-on-titan.jpg?v=3" alt="" />
-          <img className="logo-splash-logo" src="/imagenes/logo-attack-on-titan.png?v=2" alt="" />
+          <img className="logo-splash-background" src={`${publicAsset('imagenes/splash-attack-on-titan.jpg')}?v=3`} alt="" />
+          <img className="logo-splash-logo" src={`${publicAsset('imagenes/logo-attack-on-titan.png')}?v=2`} alt="" />
         </div>
       )}
       <video
@@ -489,11 +539,11 @@ export default function App() {
         loop
         playsInline
         preload="metadata"
-        poster="/imagenes/banner.jpg"
+        poster={publicAsset('imagenes/banner.jpg')}
         aria-hidden="true"
         tabIndex={-1}
       >
-        <source src="/video/Video%20ATTCK.mp4" type="video/mp4" />
+        <source src={publicAsset('video/Video ATTCK.mp4')} type="video/mp4" />
       </video>
       <Header onViewChange={handleNavigation} />
       <Inicio adminTab={adminTab} onAdminTabChange={setAdminTab} activePanel={activePanel} onViewChange={handleNavigation} />

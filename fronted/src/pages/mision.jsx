@@ -1,8 +1,10 @@
+import { publicAsset } from '../utils/publicAsset'
+
 export default function Mision() {
   return (
     <article id="mision-vision" className="glass-card mission-card">
       <div className="mission-image">
-        <img src="/imagenes/mision.png" alt="El universo de los titanes" />
+        <img src={publicAsset('imagenes/mision.png')} alt="El universo de los titanes" />
       </div>
       <div className="mission-copy">
         <span className="eyebrow">02 · Misión y visión</span>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { publicAsset } from '../utils/publicAsset'
 
 const navigation = [
   { label: 'Inicio', href: '#inicio', number: '01' },
@@ -21,7 +22,6 @@ export default function Header({ onViewChange = () => {} }) {
     function handlePointerDown(event) {
       if (menuRef.current && !menuRef.current.contains(event.target)) setMenuOpen(false)
     }
-
     function handleKeyDown(event) {
       if (event.key === 'Escape') setMenuOpen(false)
     }
@@ -58,7 +58,7 @@ export default function Header({ onViewChange = () => {} }) {
           aria-label="Attack on Titan, ir al inicio"
           onClick={(event) => openNavigationItem(event, { href: '#inicio' })}
         >
-          <span className="brand-emblem"><img src="/imagenes/logo-attack-on-titan.png?v=2" alt="" /></span>
+          <span className="brand-emblem"><img src={`${publicAsset('imagenes/logo-attack-on-titan.png')}?v=2`} alt="" /></span>
           <span className="brand-copy"><strong>ATTACK ON TITAN</strong><small>CATÁLOGO EDITORIAL</small></span>
         </a>
         <div className="menu-wrap" ref={menuRef}>

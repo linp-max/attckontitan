@@ -1,26 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
+import { publicAsset } from '../utils/publicAsset'
 
 const tracks = [
   {
     id: 'akuma-no-ko',
     title: 'Akuma no Ko',
     artist: 'Higuchi Ai · Anime Special Ver.',
-    src: '/music/ヒグチアイ _ 悪魔の子 (アニメスペシャルVer.) _ Ai Higuchi “Akuma no Ko” Anime Special Ver..mp3',
-    cover: '/imagenes/titan.jpg',
+    src: publicAsset('music/ヒグチアイ _ 悪魔の子 (アニメスペシャルVer.) _ Ai Higuchi “Akuma no Ko” Anime Special Ver..mp3'),
+    cover: publicAsset('imagenes/titan.jpg'),
   },
   {
     id: 'bauklotze',
     title: 'Bauklötze',
     artist: 'Hange’s Eternal Wings · OST',
-    src: '/music/MAD_AMV Hanges Eternal Wings _ Attack on Titan - The Final Season Part 3 - OST Bauklötze.mp3',
-    cover: '/imagenes/titan.jpg',
+    src: publicAsset('music/MAD_AMV Hanges Eternal Wings _ Attack on Titan - The Final Season Part 3 - OST Bauklötze.mp3'),
+    cover: publicAsset('imagenes/titan.jpg'),
   },
   {
     id: 'sasageyo',
     title: 'Shinzou wo Sasageyo',
     artist: 'Linked Horizon · Opening 3',
-    src: '/music/Shingeki no Kyojin (Shinzou Wo Sasageyo opening) HD.mp3',
-    cover: '/imagenes/legion.jpg',
+    src: publicAsset('music/Shingeki no Kyojin (Shinzou wo Sasageyo opening) HD.mp3'),
+    cover: publicAsset('imagenes/legion.jpg'),
   },
 ]
 

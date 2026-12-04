@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { publicAsset } from '../utils/publicAsset'
 
 const regiments = [
   { name: 'Legión de Reconocimiento', short: 'EXPLORACIÓN', detail: 'Cruza las murallas para recuperar territorio y descubrir lo que aguarda fuera.', number: '01', mark: '↗' },
@@ -22,7 +23,7 @@ function HeroVisual() {
     <div className="relative min-h-[360px] overflow-hidden rounded-[2rem] bg-[#2c4437] shadow-[0_24px_70px_rgba(27,45,36,0.18)] md:min-h-[490px]">
       {!imageFailed ? (
         <img
-          src="/imagenes/wall-maria-wall-rose.jpg"
+          src={publicAsset('imagenes/wall-maria-wall-rose.jpg')}
           alt="Murallas Maria, Rose y Sina"
           onError={() => setImageFailed(true)}
           className="absolute inset-0 h-full w-full object-cover"
