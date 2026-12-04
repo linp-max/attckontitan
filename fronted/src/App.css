@@ -3020,8 +3020,6 @@ select:focus-visible {
   scroll-margin-top: 106px;
 }
 
-.hero-content,
-.catalog-heading-copy,
 .catalog-feature-copy {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 24px;
@@ -3033,34 +3031,43 @@ select:focus-visible {
 }
 
 .hero-content {
-  padding: clamp(18px, 2.8vw, 32px);
+  color: #f8fafc;
+}
+
+.hero-wordmark {
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 0, 0, 0.75);
+}
+
+.hero-subtitle {
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95), 0 0 16px rgba(0, 0, 0, 0.8);
 }
 
 .catalog-heading-copy {
   flex: 1;
-  padding: 18px 22px;
+  color: #f8fafc;
 }
 
 .catalog-heading-copy .eyebrow {
   color: #f0b5bf;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95), 0 0 16px rgba(0, 0, 0, 0.8);
 }
 
 .catalog-heading-copy .section-heading h2 {
   color: #f8fafc;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 0, 0, 0.8);
 }
 
 .catalog-heading-copy .section-heading > p {
-  color: rgba(248, 250, 252, 0.82);
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95), 0 0 16px rgba(0, 0, 0, 0.8);
 }
 
 .catalog-section-link {
-  padding: 12px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
+  border: 0;
   color: #f8fafc;
-  background: rgba(15, 23, 42, 0.72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: transparent;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95), 0 0 16px rgba(0, 0, 0, 0.8);
 }
 
 .catalog-feature-copy {
@@ -3313,6 +3320,45 @@ body,
 body * {
   color: #000 !important;
   -webkit-text-fill-color: #000 !important;
+}
+
+.hero-content,
+.hero-wordmark,
+.hero-subtitle,
+.hero-social-link,
+.hero-social-link span,
+.hero-social-link svg,
+.hero-admin-button,
+.catalog-heading-copy,
+.catalog-heading-copy .section-heading h2,
+.catalog-heading-copy .section-heading > p,
+.catalog-section-link,
+.catalog-feature-copy,
+.catalog-feature-copy h3,
+.catalog-feature-copy p,
+.catalog-feature-copy .topic-tag {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.hero-wordmark span,
+.hero-admin-button span,
+.catalog-heading-copy .eyebrow {
+  color: #f0b5bf !important;
+  -webkit-text-fill-color: #f0b5bf !important;
+}
+
+.hero-wordmark,
+.hero-wordmark span,
+.hero-subtitle,
+.hero-social-link,
+.catalog-heading-copy .eyebrow,
+.catalog-heading-copy .section-heading h2,
+.catalog-heading-copy .section-heading > p,
+.catalog-section-link,
+.catalog-feature-copy h3,
+.catalog-feature-copy p {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 0, 0, 0.82);
 }
 
 body input::placeholder,
