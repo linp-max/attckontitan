@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "http://127.0.0.1:3001/editoriales";
+const API_URL = "http://onrender.com/editoriales";
 
 export default function Fabricantes() {
   const [editoriales, setEditoriales] = useState([]);
