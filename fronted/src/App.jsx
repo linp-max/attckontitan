@@ -248,8 +248,10 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
 
         <section id="servicios-productos" className="catalog-section">
           <div className="catalog-heading">
-            <SectionHeading eyebrow="03 · Servicios / productos" title="El catálogo" detail="Publicaciones que expanden el mundo dentro y fuera de las murallas." />
-            <a className="text-link" href="#administracion" onClick={(event) => navigateToView(event, 'administracion')}>Ver administración <span aria-hidden="true">↗</span></a>
+            <div className="catalog-heading-copy">
+              <SectionHeading eyebrow="03 · Servicios / productos" title="El catálogo" detail="Publicaciones que expanden el mundo dentro y fuera de las murallas." />
+            </div>
+            <a className="text-link catalog-section-link" href="#administracion" onClick={(event) => navigateToView(event, 'administracion')}>Ver administración <span aria-hidden="true">↗</span></a>
           </div>
           <div className="catalog-grid">
             <article className="catalog-feature glass-card">

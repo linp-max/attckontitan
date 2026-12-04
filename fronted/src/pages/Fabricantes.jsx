@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { apiRequest } from "../api";
 
-const API_URL = "https://attckontitan.onrender.com/editoriales";
+const EDITORIAL_ENDPOINT = "/editoriales";
 
 export default function Fabricantes() {
   const [editoriales, setEditoriales] = useState([]);
@@ -17,8 +18,7 @@ export default function Fabricantes() {
 
   const cargarEditoriales = async () => {
     try {
-      const res = await fetch(API_URL);
-      const data = await res.json();
+      const data = await apiRequest(EDITORIAL_ENDPOINT);
       setEditoriales(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error("Error al cargar editoriales:", error);
@@ -46,15 +46,13 @@ export default function Fabricantes() {
 
     try {
       if (editId) {
-        await fetch(`${API_URL}/${editId}`, {
+        await apiRequest(`${EDITORIAL_ENDPOINT}/${editId}`, {
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(datos),
         });
       } else {
-        await fetch(API_URL, {
+        await apiRequest(EDITORIAL_ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(datos),
         });
       }
@@ -77,7 +75,7 @@ export default function Fabricantes() {
   const handleEliminar = async (id) => {
     if (!window.confirm("¿Seguro que deseas eliminar esta editorial?")) return;
     try {
-      await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+      await apiRequest(`${EDITORIAL_ENDPOINT}/${id}`, { method: "DELETE" });
       cargarEditoriales();
     } catch (error) {
       console.error("Error al eliminar:", error);
