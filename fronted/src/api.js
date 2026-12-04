@@ -1,4 +1,4 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://onrender.com').replace(/\/+$/, '')
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://attckontitan.onrender.com').replace(/\/+$/, '')
 
 export async function apiRequest(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
