@@ -5049,3 +5049,71 @@ body textarea::placeholder {
   font-size: 11px;
 }
 
+.app .intro-grid > .intro-card,
+.app .intro-grid > .mission-card {
+  border: 3px solid #5b9cd1;
+  border-radius: 30px;
+  background: rgba(248, 252, 255, 0.97);
+  box-shadow: 0 0 0 3px rgba(89, 157, 211, 0.14), 0 16px 34px rgba(22, 76, 125, 0.2);
+}
+
+.app .intro-card .section-heading {
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(79, 151, 209, 0.78);
+}
+
+.app .intro-card .topic-tag {
+  border-color: rgba(79, 151, 209, 0.52);
+  color: #15558b;
+  background: #e8f4ff;
+}
+
+.app .intro-card .mini-feature {
+  border: 2px solid rgba(79, 151, 209, 0.72);
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(34, 96, 150, 0.12);
+}
+
+.app .mission-copy {
+  align-items: stretch;
+  gap: 14px;
+  padding: clamp(20px, 2.4vw, 30px);
+}
+
+.app .mission-copy > .eyebrow {
+  color: #276c9f;
+}
+
+.mission-vision-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.mission-statement {
+  padding: 16px 18px;
+  border: 2px solid #78add8;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 6px 15px rgba(34, 96, 150, 0.11);
+}
+
+.mission-statement h2 {
+  margin: 0 0 8px;
+  color: #124d80;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(21px, 2.3vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.mission-statement p {
+  margin: 0;
+  color: #23466c;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.mission-statement strong {
+  color: #155d98;
+}
+
