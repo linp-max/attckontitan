@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import MusicPlayer from './components/MusicPlayer'
@@ -10,11 +10,74 @@ import Personajes from './pages/Personajes'
 import OriginMap from './components/OriginMap'
 import { publicAsset } from './utils/publicAsset'
 
-const gallery = [
-  ['banner.jpg', 'Crónicas de Paradis', 'El mundo más allá de las murallas'],
-  ['personajes.jpg', 'Personajes', 'Historias marcadas por la libertad'],
-  ['legion.jpg', 'Legión de Reconocimiento', 'Más allá de las puertas'],
-  ['titan.jpg', 'Los nueve titanes', 'Un poder que cambió la historia'],
+const FORMSUBMIT_EMAIL = (
+  import.meta.env.VITE_FORMSUBMIT_EMAIL || 'yaquelimquintana@gmail.com'
+).trim()
+const FORMSUBMIT_ENDPOINT = FORMSUBMIT_EMAIL
+  ? `https://formsubmit.co/${FORMSUBMIT_EMAIL}`
+  : ''
+
+const galleryVideos = [
+  { src: 'video/murallas.mp4', poster: 'imagenes/banner.jpg' },
+  { src: 'video/personajes.mp4', poster: 'imagenes/personajes.jpg' },
+  { src: 'video/titanes.mp4', poster: 'imagenes/titan.jpg' },
+  { src: 'video/ssstik.io_1796573869307.mp4' },
+  { src: 'video/ssstik.io_1796574297013.mp4' },
+  { src: 'video/ssstik.io_1796574340205.mp4' },
+  { src: 'video/ssstik.io_1796574402867.mp4' },
+  { src: 'video/ssstik.io_1796574428543.mp4' },
+  { src: 'video/ssstik.io_1796574692795.mp4' },
+]
+
+const backgroundVideos = [
+  {
+    src: 'video/ssstik.io_1796574297013.mp4',
+    theme: {
+      glass: 'rgba(235, 245, 255, 0.78)',
+      border: 'rgba(206, 231, 255, 0.58)',
+      shadow: '0 0 0 1px rgba(110, 169, 226, 0.18), 0 0 22px rgba(77, 146, 216, 0.24), 0 12px 32px rgba(18, 34, 58, 0.18)',
+      header: 'rgba(240, 248, 255, 0.84)',
+      footer: 'rgba(231, 243, 255, 0.8)',
+      tableHead: 'rgba(201, 225, 250, 0.86)',
+      text: '#071a35',
+    },
+  },
+  {
+    src: 'video/ssstik.io_1796574340205.mp4',
+    theme: {
+      glass: 'rgba(255, 247, 252, 0.82)',
+      border: 'rgba(246, 214, 233, 0.66)',
+      shadow: '0 0 0 1px rgba(186, 128, 164, 0.14), 0 0 22px rgba(179, 116, 153, 0.2), 0 12px 32px rgba(46, 34, 50, 0.14)',
+      header: 'rgba(255, 250, 253, 0.9)',
+      footer: 'rgba(255, 242, 249, 0.84)',
+      tableHead: 'rgba(249, 220, 237, 0.88)',
+      text: '#160c18',
+    },
+  },
+  {
+    src: 'video/ssstik.io_1796574428543.mp4',
+    theme: {
+      glass: 'rgba(255, 247, 235, 0.8)',
+      border: 'rgba(255, 220, 174, 0.58)',
+      shadow: '0 0 0 1px rgba(216, 151, 74, 0.16), 0 0 22px rgba(196, 128, 48, 0.2), 0 12px 32px rgba(45, 29, 17, 0.18)',
+      header: 'rgba(255, 248, 237, 0.84)',
+      footer: 'rgba(255, 239, 217, 0.8)',
+      tableHead: 'rgba(245, 220, 187, 0.86)',
+      text: '#251609',
+    },
+  },
+  {
+    src: 'video/ssstik.io_1796574692795.mp4',
+    theme: {
+      glass: 'rgba(247, 252, 255, 0.86)',
+      border: 'rgba(255, 255, 255, 0.82)',
+      shadow: '0 0 0 1px rgba(111, 178, 220, 0.16), 0 0 22px rgba(92, 170, 221, 0.24), 0 12px 32px rgba(35, 70, 99, 0.14)',
+      header: 'rgba(255, 255, 255, 0.92)',
+      footer: 'rgba(244, 251, 255, 0.88)',
+      tableHead: 'rgba(214, 239, 252, 0.92)',
+      text: '#09243a',
+    },
+  },
 ]
 
 const videos = [
@@ -134,67 +197,45 @@ function VideoPanel() {
   )
 }
 
-function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
-  const [playingVideos, setPlayingVideos] = useState({
-    'Crónicas de Paradis': false,
-    Personajes: false,
-    'Los nueve titanes': false,
-  })
-  const [galleryVideoError, setGalleryVideoError] = useState('')
+function Inicio({
+  adminTab,
+  onAdminTabChange,
+  activePanel,
+  onViewChange,
+  backgroundIndex,
+  backgroundMuted,
+  backgroundError,
+  onChangeBackground,
+  onToggleBackgroundSound,
+}) {
+  const [galleryVideoErrors, setGalleryVideoErrors] = useState({})
   const [contactForm, setContactForm] = useState({
     nombre: '',
     correo: '',
     mensaje: '',
   })
-  const [contactStatus, setContactStatus] = useState('')
+  const [contactStatus, setContactStatus] = useState(() => (
+    new URLSearchParams(window.location.search).get('contact') === 'sent'
+      ? '¡Gracias! Tu mensaje se envió correctamente.'
+      : ''
+  ))
 
   function navigateToView(event, view) {
     event.preventDefault()
     onViewChange(view)
   }
 
-  function toggleGalleryVideo(title, card) {
-    const video = card.querySelector('video')
-    if (!video) return
-
-    if (video.paused) {
-      video.play()
-        .then(() => {
-          setGalleryVideoError('')
-          setPlayingVideos((current) => ({ ...current, [title]: true }))
-        })
-        .catch((error) => {
-          if (error.name !== 'NotAllowedError') {
-            console.error(`No se pudo reproducir el video "${title}".`, error)
-          }
-          setGalleryVideoError(title)
-          setPlayingVideos((current) => ({ ...current, [title]: false }))
-        })
-    } else {
-      video.pause()
-      setPlayingVideos((current) => ({ ...current, [title]: false }))
-    }
-  }
-
   function updateContactField(event) {
     const { name, value } = event.target
-    setContactForm((current) => ({ ...current, [name]: value }))
+    const field = name === 'email' ? 'correo' : name
+    setContactForm((current) => ({ ...current, [field]: value }))
   }
 
-  function sendContactMessage(event) {
-    event.preventDefault()
-    const subject = `Mensaje de contacto - ${contactForm.nombre}`
-    const body = [
-      `Nombre: ${contactForm.nombre}`,
-      `Correo: ${contactForm.correo}`,
-      '',
-      'Mensaje:',
-      contactForm.mensaje,
-    ].join('\n')
-    const mailto = `mailto:yaquelimquintana@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-
-    window.location.href = mailto
-    setContactStatus('Se abrió tu aplicación de correo. Revisa y pulsa «Enviar» para completar el envío.')
+  function checkContactConfiguration(event) {
+    if (!FORMSUBMIT_ENDPOINT) {
+      event.preventDefault()
+      setContactStatus('Falta configurar el correo destinatario de FormSubmit.')
+    }
   }
 
   return (
@@ -203,7 +244,7 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
         <div className="hero-music-layout">
           <section id="inicio" className="hero hero-cinematic">
             <nav className="hero-rail" aria-label="Navegación rápida">
-              <a className="hero-rail-logo" href="#inicio" aria-label="Attack on Titan, ir al inicio">
+              <a className="hero-rail-logo" href="#inicio" aria-label="Attack on Titan, ir al inicio" onClick={(event) => navigateToView(event, '#inicio')}>
                 <img src={`${publicAsset('imagenes/logo-attack-on-titan.png')}?v=2`} alt="" />
               </a>
               <span className="hero-rail-divider" />
@@ -214,7 +255,7 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
                   aria-label={item.label}
                   title={item.label}
                   key={item.label}
-                  onClick={item.href === '#administracion' ? (event) => navigateToView(event, 'administracion') : item.href === '#formulario-contacto' ? (event) => navigateToView(event, 'formulario') : undefined}
+                  onClick={(event) => navigateToView(event, item.href)}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {item.icon}
@@ -236,9 +277,26 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
                   </a>
                 ))}
               </nav>
+              <div className="hero-background-controls" aria-label="Controles del fondo">
+                <button type="button" className="hero-background-button" onClick={onChangeBackground}>
+                  Cambiar fondo
+                </button>
+                <button
+                  type="button"
+                  className="hero-background-button"
+                  onClick={onToggleBackgroundSound}
+                  aria-pressed={!backgroundMuted}
+                >
+                  {backgroundMuted ? 'Activar sonido' : 'Sin sonido'}
+                </button>
+                <span className="hero-background-count" aria-live="polite">
+                  Fondo {backgroundIndex + 1} de {backgroundVideos.length}
+                </span>
+              </div>
+              {backgroundError && <p className="hero-background-error" role="status">{backgroundError}</p>}
+              <MusicPlayer />
             </div>
           </section>
-          <MusicPlayer />
         </div>
 
         <section className="intro-grid">
@@ -265,26 +323,36 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
             </article>
             <div className="catalog-list">
               {[
-                ['01', 'Manga oficial', 'La serie principal y sus 34 volúmenes.', 'M'],
-                ['02', 'Ediciones coleccionista', 'Detalles para quienes guardan cada tomo.', 'E'],
-                ['03', 'Guías y novelas', 'Historias y material complementario.', 'G'],
+                ['01', 'Ataque a los Titanes Vol. 1', 'Panini Manga México · Base $150.00 · IVA $24.00 · Total $174.00 · 2026-01-15.', 'M'],
+                ['10', 'Edición Coleccionista Vol. 1', 'Kodansha Comics · Base $650.00 · IVA $104.00 · Total $754.00 · 2026-04-01.', 'E'],
+                ['07', 'Guía Oficial de Personajes', 'Kodansha Comics · Base $450.00 · IVA $72.00 · Total $522.00 · 2026-03-01.', 'G'],
               ].map(([number, title, description, glyph]) => (
-                <article className="catalog-row glass-card" key={title}>
-                  {title === 'Manga oficial' ? (
+                <a
+                  className="catalog-row glass-card"
+                  href="#administracion"
+                  key={title}
+                  aria-label={`${title}: ver publicaciones del catálogo`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onViewChange('publicaciones')
+                  }}
+                >
+                  {number === '01' ? (
                     <img className="catalog-glyph catalog-glyph-image" src={publicAsset('imagenes/manga.jpg')} alt="Ilustración de las alas de la libertad" />
-                  ) : title === 'Ediciones coleccionista' ? (
+                  ) : number === '10' ? (
                     <img className="catalog-glyph catalog-glyph-image" src={publicAsset('imagenes/ediciones.png')} alt="Ediciones coleccionistas de Attack on Titan" />
-                  ) : title === 'Guías y novelas' ? (
+                  ) : number === '07' ? (
                     <img className="catalog-glyph catalog-glyph-image" src={publicAsset('imagenes/novelass.png')} alt="Novelas y guías de Attack on Titan" />
                   ) : (
                     <span className="catalog-glyph">{glyph}</span>
                   )}
                   <div className="catalog-row-copy"><span className="eyebrow">ARCHIVO / {number}</span><h3>{title}</h3><p>{description}</p></div>
                   <span className="mini-arrow" aria-hidden="true">↗</span>
-                </article>
+                </a>
               ))}
             </div>
           </div>
+          <OriginMap compact />
         </section>
 
         <section id="clientes" className="community-grid">
@@ -305,96 +373,31 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
           <VideoPanel />
         </section>
 
-        <OriginMap />
-
         {activePanel === 'galeria' && <section id="galeria" className="gallery-section">
           <div className="catalog-heading">
-            <SectionHeading eyebrow="06 · Galería" title="Fragmentos del archivo" detail="Un vistazo visual al mundo de Attack on Titan." />
-            <span className="topic-tag">Colección visual · 04 piezas</span>
+            <SectionHeading eyebrow="06 · Colección visual" title="Galería" />
           </div>
           <div className="gallery-grid">
-            {gallery.map(([image, title, description], index) => (
-              <article className={`gallery-card glass-card gallery-card-${index + 1}`} key={image}>
-                {title === 'Crónicas de Paradis' ? (
-                  <video
-                    src={publicAsset('video/murallas.mp4')}
-                    poster={publicAsset('imagenes/wall-maria-wall-rose.jpg')}
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="none"
-                    onPlay={() => {
-                      setGalleryVideoError('')
-                      setPlayingVideos((current) => ({ ...current, [title]: true }))
-                    }}
-                    onPause={() => setPlayingVideos((current) => ({ ...current, [title]: false }))}
-                    onError={() => {
-                      setGalleryVideoError(title)
-                      setPlayingVideos((current) => ({ ...current, [title]: false }))
-                    }}
-                    aria-label={title}
-                  />
-                ) : title === 'Personajes' ? (
-                  <video
-                    src={publicAsset('video/personajes.mp4')}
-                    poster={publicAsset('imagenes/personajes.jpg')}
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="none"
-                    onPlay={() => {
-                      setGalleryVideoError('')
-                      setPlayingVideos((current) => ({ ...current, [title]: true }))
-                    }}
-                    onPause={() => setPlayingVideos((current) => ({ ...current, [title]: false }))}
-                    onError={() => {
-                      setGalleryVideoError(title)
-                      setPlayingVideos((current) => ({ ...current, [title]: false }))
-                    }}
-                    aria-label={title}
-                  />
-                ) : title === 'Los nueve titanes' ? (
-                  <video
-                    src={publicAsset('video/titanes.mp4')}
-                    poster={publicAsset('imagenes/titan.jpg')}
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="none"
-                    onPlay={() => {
-                      setGalleryVideoError('')
-                      setPlayingVideos((current) => ({ ...current, [title]: true }))
-                    }}
-                    onPause={() => setPlayingVideos((current) => ({ ...current, [title]: false }))}
-                    onError={() => {
-                      setGalleryVideoError(title)
-                      setPlayingVideos((current) => ({ ...current, [title]: false }))
-                    }}
-                    aria-label={title}
-                  />
-                ) : (
-                  <img src={publicAsset(`imagenes/${image}`)} alt={title} />
+            {galleryVideos.map(({ src, poster }, index) => (
+              <article className="gallery-card" key={src}>
+                <video
+                  src={publicAsset(src)}
+                  poster={poster ? publicAsset(poster) : undefined}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  onCanPlay={() => setGalleryVideoErrors((current) => {
+                    if (!current[src]) return current
+                    const next = { ...current }
+                    delete next[src]
+                    return next
+                  })}
+                  onError={() => setGalleryVideoErrors((current) => ({ ...current, [src]: true }))}
+                  aria-label={`Video de Attack on Titan ${index + 1}`}
+                />
+                {galleryVideoErrors[src] && (
+                  <p className="gallery-video-error" role="status">No se pudo cargar este video.</p>
                 )}
-                <div className="image-shade" />
-                <span className="gallery-number">0{index + 1} / 04</span>
-                {['Crónicas de Paradis', 'Personajes', 'Los nueve titanes'].includes(title) && (
-                  <button
-                    type="button"
-                    className="gallery-video-button"
-                    onClick={(event) => toggleGalleryVideo(title, event.currentTarget.closest('.gallery-card'))}
-                    aria-label={`${playingVideos[title] ? 'Pausar' : 'Reproducir'} video de ${title}`}
-                  >
-                    <span aria-hidden="true">{playingVideos[title] ? 'Ⅱ' : '▶'}</span>
-                    {playingVideos[title] ? 'Pausar' : 'Reproducir'}
-                  </button>
-                )}
-                {galleryVideoError === title && (
-                  <p className="gallery-video-error" role="status">No se pudo cargar el video. Intenta reproducirlo de nuevo.</p>
-                )}
-                <div className="gallery-caption"><h3>{title}</h3><p>{description}</p></div>
               </article>
             ))}
           </div>
@@ -410,31 +413,31 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
               {
                 name: 'Thomas, 11 años',
                 category: 'Manga',
-                review: 'J’ai beaucoup aimé L’attaque des Titans car il y a de l’humour, de l’amour, des états d’âme, des questions philosophiques, des peurs qui renforcent le courage et beaucoup d’action.',
+                review: 'Me gustó mucho Ataque a los Titanes porque tiene humor, amor, emociones, preguntas filosóficas, miedos que fortalecen el valor y mucha acción.',
                 source: 'https://cnlj.bnf.fr/sites/default/files/revues_document_joint/dossier_attaque_titans_328.pdf',
               },
               {
                 name: 'Mathéis, 11 años',
                 category: 'Manga',
-                review: 'J’ai aimé L’attaque des Titans car les dessins sont passionnants et que l’histoire est entraînante.',
+                review: 'Me gustó Ataque a los Titanes porque sus dibujos son fascinantes y la historia atrapa.',
                 source: 'https://cnlj.bnf.fr/sites/default/files/revues_document_joint/dossier_attaque_titans_328.pdf',
               },
               {
                 name: 'Shawna Finnigan',
                 category: 'Manga y anime',
-                review: 'It’s weird to read the Attack on Titan manga after watching the anime. Attack on Titan feels like it uses the exact dialogue from the manga in the anime.',
+                review: 'Es curioso leer el manga de Attack on Titan después de ver el anime: parece que el anime utiliza los mismos diálogos del manga.',
                 source: 'https://www.goodreads.com/book/show/21520697.Ataque-dos-Tit-s-Vol-03',
               },
               {
                 name: 'Tina Haigler',
                 category: 'Manga',
-                review: 'Another excellent volume! The whole thing was on the edge of your seat thrilling!',
+                review: '¡Otro tomo excelente! Toda la historia te mantiene al borde del asiento.',
                 source: 'https://www.goodreads.com/book/show/71745565-attack-on-titan-ataque-a-los-titanes-volumen-3',
               },
               {
                 name: 'Fan anónimo',
                 category: 'Manga y anime',
-                review: 'I’m a manga reader who enjoyed the ending. I don’t know why others didn’t.',
+                review: 'Disfruté el final como lectora del manga; no entiendo por qué a otras personas no les gustó.',
                 source: 'https://www.reddit.com/r/attackontitan/comments/17qm06j/damn_yall_manga_readers_really_were_onto_nothing/',
               },
             ].map((testimonial, index) => (
@@ -468,28 +471,57 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
           </div>
         </section>}
 
-        {activePanel === 'formulario' && <section className="contact-grid">
-          <section id="formulario-contacto" className="glass-card contact-card">
-            <SectionHeading eyebrow="09 · Contacto" title="Escríbenos." detail="¿Tienes una sugerencia para el archivo? Nos encantará leerla." />
-            <form className="contact-form" onSubmit={sendContactMessage}>
-              <label>Nombre<input name="nombre" aria-label="Nombre" placeholder="Tu nombre" value={contactForm.nombre} onChange={updateContactField} required /></label>
-              <label>Correo electrónico<input name="correo" aria-label="Correo" type="email" placeholder="nombre@correo.com" value={contactForm.correo} onChange={updateContactField} required /></label>
-              <label className="full-field">Mensaje<textarea name="mensaje" aria-label="Mensaje" placeholder="Cuéntanos qué tienes en mente…" rows="4" value={contactForm.mensaje} onChange={updateContactField} required /></label>
-              <button type="submit" className="pill-button pill-button-dark">Enviar mensaje <span aria-hidden="true">↗</span></button>
-              {contactStatus && <p className="contact-status" role="status">{contactStatus}</p>}
-            </form>
+        {['formulario', 'redes-sociales', 'aviso-privacidad'].includes(activePanel) && (
+          <section className="contact-grid">
+            {activePanel === 'formulario' && (
+              <section id="formulario-contacto" className="glass-card contact-card">
+                <SectionHeading eyebrow="09 · Contacto" title="Escríbenos." detail="¿Tienes una sugerencia para el archivo? Nos encantará leerla." />
+                <form
+                  className="contact-form"
+                  action={FORMSUBMIT_ENDPOINT}
+                  method="POST"
+                  onSubmit={checkContactConfiguration}
+                >
+                  <input type="hidden" name="_subject" value="Nuevo mensaje del catálogo Attack on Titan" />
+                  <input type="hidden" name="_template" value="table" />
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input
+                    type="text"
+                    name="_honey"
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    style={{ display: 'none' }}
+                  />
+                  <input
+                    type="hidden"
+                    name="_next"
+                    value={`${window.location.origin}${window.location.pathname}?contact=sent#formulario-contacto`}
+                  />
+                  <label>Nombre<input name="nombre" aria-label="Nombre" placeholder="Tu nombre" value={contactForm.nombre} onChange={updateContactField} required /></label>
+                  <label>Correo electrónico<input name="email" aria-label="Correo" type="email" placeholder="nombre@correo.com" value={contactForm.correo} onChange={updateContactField} required /></label>
+                  <label className="full-field">Mensaje<textarea name="mensaje" aria-label="Mensaje" placeholder="Cuéntanos qué tienes en mente…" rows="4" value={contactForm.mensaje} onChange={updateContactField} required /></label>
+                  <button type="submit" className="pill-button pill-button-dark">
+                    Enviar mensaje <span aria-hidden="true">↗</span>
+                  </button>
+                  {contactStatus && <p className="contact-status" role="status">{contactStatus}</p>}
+                </form>
+              </section>
+            )}
+            {activePanel === 'redes-sociales' && (
+              <section id="redes-sociales" className="glass-card social-card">
+                <span className="eyebrow">10 · Redes sociales</span><h2>Sigamos en contacto.</h2>
+                <div className="social-links">{['Instagram', 'YouTube', 'Facebook'].map((network) => <a className="social-pill" href="#redes-sociales" key={network}>{network}<span aria-hidden="true">↗</span></a>)}</div>
+              </section>
+            )}
+            {activePanel === 'aviso-privacidad' && (
+              <section id="aviso-privacidad" className="glass-card privacy-card">
+                <span className="eyebrow">11 · Aviso de privacidad</span><h2>Tu información, protegida.</h2>
+                <p>Los datos enviados en este formulario se utilizan únicamente para atender tu mensaje y no se comparten con terceros.</p>
+              </section>
+            )}
           </section>
-          <div className="contact-side">
-            <section id="redes-sociales" className="glass-card social-card">
-              <span className="eyebrow">10 · Redes sociales</span><h2>Sigamos en contacto.</h2>
-              <div className="social-links">{['Instagram', 'YouTube', 'Facebook'].map((network) => <a className="social-pill" href="#redes-sociales" key={network}>{network}<span aria-hidden="true">↗</span></a>)}</div>
-            </section>
-            <section id="aviso-privacidad" className="glass-card privacy-card">
-              <span className="eyebrow">11 · Aviso de privacidad</span><h2>Tu información, protegida.</h2>
-              <p>Los datos enviados en este formulario se utilizan únicamente para atender tu mensaje y no se comparten con terceros.</p>
-            </section>
-          </div>
-        </section>}
+        )}
       </div>
     </main>
   )
@@ -497,59 +529,134 @@ function Inicio({ adminTab, onAdminTabChange, activePanel, onViewChange }) {
 
 export default function App() {
   const [adminTab, setAdminTab] = useState('editoriales')
-  const [activePanel, setActivePanel] = useState(null)
-  const [showSplash, setShowSplash] = useState(true)
+  const [activePanel, setActivePanel] = useState(() => {
+    const targetId = window.location.hash.slice(1)
+    if (targetId === 'formulario-contacto') return 'formulario'
+    if (targetId === 'administracion') return 'administracion'
+    if (targetId === 'origen-geografico') return 'servicios-productos'
 
-  useEffect(() => {
-    const splashTimer = window.setTimeout(() => setShowSplash(false), 3000)
-    return () => window.clearTimeout(splashTimer)
-  }, [])
+    return [
+      'inicio',
+      'sobre-nosotros',
+      'mision-vision',
+      'servicios-productos',
+      'clientes',
+      'personajes',
+      'galeria',
+      'testimonios',
+      'redes-sociales',
+      'aviso-privacidad',
+    ].includes(targetId) ? targetId : 'inicio'
+  })
+  const [backgroundIndex, setBackgroundIndex] = useState(0)
+  const [backgroundMuted, setBackgroundMuted] = useState(true)
+  const [backgroundError, setBackgroundError] = useState('')
+  const backgroundVideoRef = useRef(null)
+  const selectedBackground = backgroundVideos[backgroundIndex]
+
+  function changeBackground() {
+    setBackgroundIndex((current) => (current + 1) % backgroundVideos.length)
+    setBackgroundError('')
+  }
+
+  function toggleBackgroundSound() {
+    const video = backgroundVideoRef.current
+    if (!video) return
+
+    if (!backgroundMuted) {
+      video.muted = true
+      setBackgroundMuted(true)
+      setBackgroundError('')
+      return
+    }
+
+    video.muted = false
+    void video.play().then(() => {
+      setBackgroundMuted(false)
+      setBackgroundError('')
+    }).catch((error) => {
+      video.muted = true
+      setBackgroundMuted(true)
+      console.error('No se pudo reproducir el fondo con sonido.', error)
+      setBackgroundError('No se pudo activar el sonido. Vuelve a intentarlo.')
+    })
+  }
 
   function handleNavigation(view) {
     if (view === 'editoriales' || view === 'publicaciones') {
       setAdminTab(view)
     }
 
-    const panelId = view === 'galeria'
-      ? 'galeria'
-      : view === 'formulario'
-        ? 'formulario-contacto'
-        : view === 'administracion' || view === 'editoriales' || view === 'publicaciones'
-          ? 'administracion'
-          : null
-
-    const targetId = panelId || (typeof view === 'string' && view.startsWith('#') ? view.slice(1) : null)
+    const targetId = view === 'formulario'
+      ? 'formulario-contacto'
+      : view === 'origen-geografico'
+        ? 'servicios-productos'
+      : view === 'administracion' || view === 'editoriales' || view === 'publicaciones'
+        ? 'administracion'
+        : view === 'galeria'
+          ? 'galeria'
+          : typeof view === 'string' && view.startsWith('#')
+            ? view.slice(1)
+            : view
     if (!targetId) return
 
-    setActivePanel(panelId ? (panelId === 'formulario-contacto' ? 'formulario' : panelId) : null)
+    setActivePanel(targetId === 'formulario-contacto' ? 'formulario' : targetId)
     window.location.hash = targetId
     window.setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' }), 0)
   }
 
   return (
-    <div className="app" style={{ '--page-banner-image': `url("${publicAsset('imagenes/banner.jpg')}")` }}>
-      {showSplash && (
-        <div className="logo-splash" role="presentation" aria-hidden="true">
-          <img className="logo-splash-background" src={`${publicAsset('imagenes/splash-attack-on-titan.jpg')}?v=3`} alt="" />
-          <img className="logo-splash-logo" src={`${publicAsset('imagenes/logo-attack-on-titan.png')}?v=2`} alt="" />
-        </div>
-      )}
+    <div
+      className="app"
+      style={{
+        '--page-banner-image': `url("${publicAsset('imagenes/banner.jpg')}")`,
+        '--glass': selectedBackground.theme.glass,
+        '--glass-border': selectedBackground.theme.border,
+        '--glass-shadow': selectedBackground.theme.shadow,
+        '--theme-header-surface': selectedBackground.theme.header,
+        '--theme-footer-surface': selectedBackground.theme.footer,
+        '--theme-table-head': selectedBackground.theme.tableHead,
+        '--theme-text': selectedBackground.theme.text,
+        '--ink': '#05070b',
+        '--muted': '#05070b',
+        '--theme-title': '#0645ad',
+        '--forest': '#0645ad',
+        '--forest-deep': '#062b63',
+        '--forest-mid': '#1769e0',
+        '--gold': '#d0005f',
+        '--rose': '#d0005f',
+        '--rose-light': '#ef1677',
+      }}
+    >
       <video
+        key={selectedBackground.src}
+        ref={backgroundVideoRef}
         className="page-background-video"
         autoPlay
-        muted
+        muted={backgroundMuted}
         loop
         playsInline
         preload="metadata"
         poster={publicAsset('imagenes/banner.jpg')}
         aria-hidden="true"
         tabIndex={-1}
+        onError={() => setBackgroundError('No se pudo cargar este video de fondo. Prueba con otro fondo.')}
       >
-        <source src={publicAsset('video/Video ATTCK.mp4')} type="video/mp4" />
+        <source src={publicAsset(selectedBackground.src)} type="video/mp4" />
       </video>
       <Header onViewChange={handleNavigation} />
-      <Inicio adminTab={adminTab} onAdminTabChange={setAdminTab} activePanel={activePanel} onViewChange={handleNavigation} />
-      {!activePanel && <Footer />}
+      <Inicio
+        adminTab={adminTab}
+        onAdminTabChange={setAdminTab}
+        activePanel={activePanel}
+        onViewChange={handleNavigation}
+        backgroundIndex={backgroundIndex}
+        backgroundMuted={backgroundMuted}
+        backgroundError={backgroundError}
+        onChangeBackground={changeBackground}
+        onToggleBackgroundSound={toggleBackgroundSound}
+      />
+      <Footer />
     </div>
   )
 }

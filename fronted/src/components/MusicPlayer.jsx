@@ -23,6 +23,13 @@ const tracks = [
     src: publicAsset('music/Shingeki no Kyojin (Shinzou wo Sasageyo opening) HD.mp3'),
     cover: publicAsset('imagenes/legion.jpg'),
   },
+  {
+    id: 'la-la-la-attack-on-dina',
+    title: 'La la la (Attack On Dina)',
+    artist: 'Attack on Titan · Temporada 2',
+    src: publicAsset('music/Attack On Titan Season 2 Ep 12 Song La la la (Attack On Dina).mp3'),
+    cover: publicAsset('imagenes/titan.jpg'),
+  },
 ]
 
 export default function MusicPlayer() {

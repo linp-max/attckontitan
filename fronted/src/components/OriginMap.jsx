@@ -26,7 +26,7 @@ const locations = [
   },
 ]
 
-export default function OriginMap() {
+export default function OriginMap({ compact = false }) {
   const mapElementRef = useRef(null)
   const mapRef = useRef(null)
   const markersRef = useRef({})
@@ -115,11 +115,11 @@ export default function OriginMap() {
   const selected = locations.find((location) => location.id === selectedId) ?? locations[0]
 
   return (
-    <section id="origen-geografico" className="origin-map-section" aria-labelledby="origin-map-title">
+    <section id="origen-geografico" className={`origin-map-section${compact ? ' origin-map-compact' : ''}`} aria-labelledby="origin-map-title">
       <div className="origin-editorial-heading">
         <div>
           <span className="origin-kicker">JAPÓN · GEOGRAFÍA DE LA OBRA</span>
-          <h2 id="origin-map-title">The Origin of <em>Attack on Titan</em></h2>
+          <h2 id="origin-map-title">{compact ? 'Mapa de origen' : <>The Origin of <em>Attack on Titan</em></>}</h2>
         </div>
         <button type="button" className="origin-reset" onClick={showAllLocations}>
           Ver ruta completa <span aria-hidden="true">↗</span>

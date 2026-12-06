@@ -151,14 +151,14 @@ export default function CrudPage({
 
   return (
     <section className="crud-page mx-auto max-w-7xl px-5 py-12 md:px-8">
-      <div className="mb-8 border-b border-[#1e3a2d]/10 pb-6">
+      <div className="mb-8 border-b border-[#1e2d3a]/10 pb-6">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#9b7932]">
           Administración del catálogo
         </p>
-        <h1 className="mt-2 text-3xl font-black uppercase tracking-wide text-[#1e3a2d] md:text-4xl">
+        <h1 className="mt-2 text-3xl font-black uppercase tracking-wide text-[#1e2d3a] md:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 max-w-3xl text-[#647067]">{description}</p>
+        <p className="mt-3 max-w-3xl text-[#646b70]">{description}</p>
       </div>
 
       {(error || loadError) && (
@@ -174,9 +174,9 @@ export default function CrudPage({
       )}
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.8fr)]">
-        <div className="overflow-hidden rounded-3xl border border-[#1e3a2d]/[0.06] bg-white shadow-[0_16px_50px_rgba(27,45,36,0.08)]">
-          <div className="flex items-center justify-between border-b border-[#1e3a2d]/10 px-5 py-4">
-            <h2 className="font-bold uppercase tracking-wider text-[#1e3a2d]">Registros</h2>
+        <div className="overflow-hidden rounded-3xl border border-[#1e2d3a]/[0.06] bg-white shadow-[0_16px_50px_rgba(27, 37, 45, 0.08)]">
+          <div className="flex items-center justify-between border-b border-[#1e2d3a]/10 px-5 py-4">
+            <h2 className="font-bold uppercase tracking-wider text-[#1e2d3a]">Registros</h2>
             <button
               type="button"
               onClick={() => {
@@ -185,7 +185,7 @@ export default function CrudPage({
                 loadRecords()
               }}
               disabled={loading}
-              className="rounded-xl border border-[#1e3a2d]/20 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-[#1e3a2d] hover:bg-[#1e3a2d]/5 disabled:opacity-50"
+              className="rounded-xl border border-[#1e2d3a]/20 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-[#1e2d3a] hover:bg-[#1e2d3a]/5 disabled:opacity-50"
             >
               {loading ? 'Cargando…' : 'Actualizar'}
             </button>
@@ -193,10 +193,10 @@ export default function CrudPage({
 
           <form
             onSubmit={handleSearch}
-            className="catalog-search flex flex-col gap-3 border-b border-[#1e3a2d]/10 bg-[#f4f1e7] px-5 py-4 sm:flex-row sm:items-end"
+            className="catalog-search flex flex-col gap-3 border-b border-[#1e2d3a]/10 bg-[#f4f1e7] px-5 py-4 sm:flex-row sm:items-end"
           >
             <div className="min-w-0 flex-1">
-              <label htmlFor="buscar-registro" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5f6b5b]">
+              <label htmlFor="buscar-registro" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5b646b]">
                 Buscar por ID
               </label>
               <input
@@ -224,7 +224,7 @@ export default function CrudPage({
                   setSearchInput('')
                   setSearchTerm('')
                 }}
-                className="catalog-search-clear rounded-xl border border-[#c8c0ab] px-4 py-2.5 text-sm font-semibold text-[#47584b] transition hover:bg-white"
+                className="catalog-search-clear rounded-xl border border-[#c8c0ab] px-4 py-2.5 text-sm font-semibold text-[#475058] transition hover:bg-white"
               >
                 Limpiar
               </button>
@@ -232,17 +232,17 @@ export default function CrudPage({
           </form>
 
           {loading ? (
-            <p className="px-5 py-8 text-sm text-[#647067]">Cargando registros…</p>
+            <p className="px-5 py-8 text-sm text-[#646b70]">Cargando registros…</p>
           ) : loadError ? (
             <p className="px-5 py-8 text-sm text-red-800">No se pudieron cargar los registros.</p>
           ) : records.length === 0 ? (
-            <p className="px-5 py-8 text-sm text-[#647067]">{emptyMessage}</p>
+            <p className="px-5 py-8 text-sm text-[#646b70]">{emptyMessage}</p>
           ) : filteredRecords.length === 0 ? (
-            <p className="px-5 py-8 text-sm text-[#647067]">No se encontró ningún registro con ese ID.</p>
+            <p className="px-5 py-8 text-sm text-[#646b70]">No se encontró ningún registro con ese ID.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="bg-[#faf7f2] text-xs uppercase tracking-wider text-[#667064]">
+                <thead className="bg-[#faf7f2] text-xs uppercase tracking-wider text-[#646b70]">
                   <tr>
                     {columns.map((column) => (
                       <th key={column.label} className="px-4 py-3 font-bold">{column.label}</th>
@@ -254,7 +254,7 @@ export default function CrudPage({
                   {filteredRecords.map((record, index) => (
                     <tr key={getRecordId(record) ?? index}>
                       {columns.map((column) => (
-                        <td key={column.label} className="px-4 py-3 text-[#37443e]">
+                        <td key={column.label} className="px-4 py-3 text-[#373e44]">
                           {column.render(record) || '—'}
                         </td>
                       ))}
@@ -262,7 +262,7 @@ export default function CrudPage({
                         <button
                           type="button"
                           onClick={() => startEditing(record)}
-                          className="mr-3 font-semibold text-[#315d4d] hover:underline"
+                          className="mr-3 font-semibold text-[#31495d] hover:underline"
                         >
                           Editar
                         </button>
@@ -285,14 +285,14 @@ export default function CrudPage({
         <form
           id="registro-formulario"
           onSubmit={handleSubmit}
-          className="rounded-3xl border border-[#1e3a2d]/[0.06] bg-white p-6 shadow-[0_16px_50px_rgba(27,45,36,0.08)]"
+          className="rounded-3xl border border-[#1e2d3a]/[0.06] bg-white p-6 shadow-[0_16px_50px_rgba(27, 37, 45, 0.08)]"
         >
-          <h2 className="mb-5 font-bold uppercase tracking-wider text-[#1e3a2d]">
+          <h2 className="mb-5 font-bold uppercase tracking-wider text-[#1e2d3a]">
             {editingId !== null ? 'Actualizar registro' : 'Nuevo registro'}
           </h2>
           <div className="space-y-4">
             {fields.map((field) => (
-              <label key={field.name} className="block text-sm font-semibold text-[#37443e]">
+              <label key={field.name} className="block text-sm font-semibold text-[#373e44]">
                 {field.label}
                 {field.type === 'textarea' ? (
                   <textarea
@@ -302,7 +302,7 @@ export default function CrudPage({
                     placeholder={field.placeholder}
                     rows={3}
                     onChange={(event) => setFormData({ ...formData, [field.name]: event.target.value })}
-                    className="mt-1.5 block w-full rounded-xl border border-[#1e3a2d]/15 bg-[#faf7f2]/60 px-3 py-2 font-normal outline-none focus:border-[#9b7932] focus:ring-2 focus:ring-[#9b7932]/15"
+                    className="mt-1.5 block w-full rounded-xl border border-[#1e2d3a]/15 bg-[#faf7f2]/60 px-3 py-2 font-normal outline-none focus:border-[#9b7932] focus:ring-2 focus:ring-[#9b7932]/15"
                   />
                 ) : field.type === 'select' ? (
                   <select
@@ -310,7 +310,7 @@ export default function CrudPage({
                     required={field.required}
                     value={formData[field.name] ?? ''}
                     onChange={(event) => setFormData({ ...formData, [field.name]: event.target.value })}
-                    className="mt-1.5 block w-full rounded-xl border border-[#1e3a2d]/15 bg-[#faf7f2]/60 px-3 py-2 font-normal outline-none focus:border-[#9b7932] focus:ring-2 focus:ring-[#9b7932]/15"
+                    className="mt-1.5 block w-full rounded-xl border border-[#1e2d3a]/15 bg-[#faf7f2]/60 px-3 py-2 font-normal outline-none focus:border-[#9b7932] focus:ring-2 focus:ring-[#9b7932]/15"
                   >
                     <option value="">Selecciona una opción</option>
                     {field.options?.map((option) => (
@@ -323,7 +323,7 @@ export default function CrudPage({
                     type="number"
                     value={field.calculate(formData)}
                     readOnly
-                    className="mt-1.5 block w-full rounded-xl border border-[#1e3a2d]/15 bg-[#faf7f2]/60 px-3 py-2 font-normal text-[#647067]"
+                    className="mt-1.5 block w-full rounded-xl border border-[#1e2d3a]/15 bg-[#faf7f2]/60 px-3 py-2 font-normal text-[#646b70]"
                   />
                 ) : (
                   <input
@@ -335,7 +335,7 @@ export default function CrudPage({
                     value={formData[field.name] ?? ''}
                     placeholder={field.placeholder}
                     onChange={(event) => setFormData({ ...formData, [field.name]: event.target.value })}
-                    className="mt-1.5 block w-full rounded-xl border border-[#1e3a2d]/15 bg-[#faf7f2]/60 px-3 py-2 font-normal outline-none focus:border-[#9b7932] focus:ring-2 focus:ring-[#9b7932]/15"
+                    className="mt-1.5 block w-full rounded-xl border border-[#1e2d3a]/15 bg-[#faf7f2]/60 px-3 py-2 font-normal outline-none focus:border-[#9b7932] focus:ring-2 focus:ring-[#9b7932]/15"
                   />
                 )}
               </label>
@@ -345,7 +345,7 @@ export default function CrudPage({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-[#1e3a2d] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#2c503e] disabled:opacity-60"
+              className="rounded-xl bg-[#1e2d3a] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#2c4050] disabled:opacity-60"
             >
               {saving ? 'Guardando…' : editingId !== null ? 'Guardar cambios' : 'Crear registro'}
             </button>
@@ -353,7 +353,7 @@ export default function CrudPage({
               <button
                 type="button"
                 onClick={resetForm}
-                className="rounded-xl border border-[#1e3a2d]/20 px-4 py-2.5 text-sm font-bold text-[#1e3a2d] hover:bg-[#1e3a2d]/5"
+                className="rounded-xl border border-[#1e2d3a]/20 px-4 py-2.5 text-sm font-bold text-[#1e2d3a] hover:bg-[#1e2d3a]/5"
               >
                 Cancelar
               </button>

@@ -1,42 +1,35 @@
-const technologies = ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL']
-const currentYear = new Date().getFullYear()
+import { publicAsset } from '../utils/publicAsset'
 
 export default function Footer() {
   return (
-    <footer className="site-footer border-t border-[#c8bfa0]/20 bg-[#112724] text-[#e8e3d2]">
-      <div className="mx-auto max-w-[1500px] px-6 py-10 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#d6bb78]">
-              ATTACK ON TITAN · CATÁLOGO EDITORIAL
-            </p>
-            <p className="mt-2 text-sm text-[#d6d1bd]">
-              © {currentYear} Proyecto de catálogo editorial.
-            </p>
-          </div>
-
-          <div className="md:text-right">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#d6bb78]">
-              Arquitectura Full Stack
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2 md:justify-end">
-              {technologies.map((technology) => (
-                <span
-                  key={technology}
-                  className="rounded border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-[#e8e3d2]"
-                >
-                  {technology}
-                </span>
-              ))}
-            </div>
-          </div>
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        <div className="site-footer-brand">
+          <p>ATTACK ON TITAN · CATÁLOGO EDITORIAL</p>
+          <p>© 2026 Proyecto de catálogo editorial.</p>
         </div>
-
-        <div className="site-footer-signature mt-8 border-t border-white/10 pt-5">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#e2cb91]">
-            Un archivo para lectores y coleccionistas.
-          </p>
-          <p className="text-xs text-[#d6d1bd]">Creado por Yaquelin Quintana</p>
+        <div className="site-footer-signature">
+          <div className="site-footer-avatar" aria-hidden="true">
+            <span>Y</span>
+            <img
+              src={publicAsset('imagenes/foto-yaquelin.png')}
+              alt=""
+              onError={(event) => event.currentTarget.remove()}
+            />
+          </div>
+          <p>Creado por Yaquelin</p>
+          <a
+            href="https://www.instagram.com/shx__ruthh?evlk=b2dkb29rczB1enVi&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de Yaquelin"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r=".75" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
         </div>
       </div>
     </footer>

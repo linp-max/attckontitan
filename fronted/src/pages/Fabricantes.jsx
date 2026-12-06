@@ -106,7 +106,7 @@ export default function Fabricantes() {
   return (
     <div className="crud-page crud-page-legacy max-w-5xl mx-auto space-y-8">
       <div className="bg-white rounded-3xl p-8 shadow-sm border border-[#E5DEC9]">
-        <h2 className="text-2xl font-serif font-bold text-[#1B3022] mb-2">
+        <h2 className="text-2xl font-serif font-bold text-[#1b2730] mb-2">
           {editId ? "Actualizar Editorial" : "Registrar Nueva Editorial"}
         </h2>
         <p className="text-sm text-[#6B7280] mb-6">
@@ -122,7 +122,7 @@ export default function Fabricantes() {
               placeholder="Ej. Kodansha Comics"
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
-              className="w-full rounded-xl border border-[#D4CBB3] px-4 py-2.5 text-sm focus:outline-none focus:border-[#1B3022]"
+              className="w-full rounded-xl border border-[#D4CBB3] px-4 py-2.5 text-sm focus:outline-none focus:border-[#1b2730]"
             />
           </div>
 
@@ -134,7 +134,7 @@ export default function Fabricantes() {
               placeholder="Ej. Japón"
               value={pais}
               onChange={(e) => setPais(e.target.value)}
-              className="w-full rounded-xl border border-[#D4CBB3] px-4 py-2.5 text-sm focus:outline-none focus:border-[#1B3022]"
+              className="w-full rounded-xl border border-[#D4CBB3] px-4 py-2.5 text-sm focus:outline-none focus:border-[#1b2730]"
             />
           </div>
 
@@ -145,14 +145,14 @@ export default function Fabricantes() {
               required
               value={fechaFundacion}
               onChange={(e) => setFechaFundacion(e.target.value)}
-              className="w-full rounded-xl border border-[#D4CBB3] px-4 py-2.5 text-sm focus:outline-none focus:border-[#1B3022]"
+              className="w-full rounded-xl border border-[#D4CBB3] px-4 py-2.5 text-sm focus:outline-none focus:border-[#1b2730]"
             />
           </div>
 
           <div className="md:col-span-3 flex gap-3 pt-2">
             <button
               type="submit"
-              className="bg-[#1B3022] text-[#FAF7F2] px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#2C4A36] transition cursor-pointer"
+              className="bg-[#1b2730] text-[#FAF7F2] px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#2c3d4a] transition cursor-pointer"
             >
               {editId ? "Actualizar Editorial" : "Guardar Editorial"}
             </button>
@@ -171,7 +171,7 @@ export default function Fabricantes() {
 
       <div className="bg-white rounded-3xl p-8 shadow-sm border border-[#E5DEC9] overflow-x-auto">
         <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h3 className="text-xl font-serif font-bold text-[#1B3022]">Listado de Editoriales</h3>
+          <h3 className="text-xl font-serif font-bold text-[#1b2730]">Listado de Editoriales</h3>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <form onSubmit={handleBuscar} className="catalog-search flex flex-col gap-2 rounded-2xl border border-[#e5dec9] bg-[#f7f4eb] p-3 sm:flex-row sm:items-center">
               <label htmlFor="buscar-editorial" className="sr-only">Buscar editorial por ID</label>
@@ -198,7 +198,7 @@ export default function Fabricantes() {
                     setSearchInput("")
                     setSearchTerm("")
                   }}
-                  className="catalog-search-clear rounded-xl border border-[#c8c0ab] px-4 py-2.5 text-sm font-semibold text-[#47584b] transition hover:bg-white"
+                  className="catalog-search-clear rounded-xl border border-[#c8c0ab] px-4 py-2.5 text-sm font-semibold text-[#475058] transition hover:bg-white"
                 >
                   Limpiar
                 </button>
@@ -212,16 +212,16 @@ export default function Fabricantes() {
                 setSearchMessage("")
                 cargarEditoriales()
               }}
-              className="rounded-xl border border-[#1e3a2d]/20 px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-[#1e3a2d] transition hover:bg-[#1e3a2d]/5"
+              className="rounded-xl border border-[#1e2d3a]/20 px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-[#1e2d3a] transition hover:bg-[#1e2d3a]/5"
             >
               Actualizar
             </button>
           </div>
         </div>
-        {searchMessage && <p role="status" className="mb-4 text-sm text-[#47584b]">{searchMessage}</p>}
+        {searchMessage && <p role="status" className="mb-4 text-sm text-[#475058]">{searchMessage}</p>}
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="border-b-2 border-[#E5DEC9] text-[#1B3022]">
+            <tr className="border-b-2 border-[#E5DEC9] text-[#1b2730]">
               <th className="py-3 px-4">ID</th>
               <th className="py-3 px-4">Nombre</th>
               <th className="py-3 px-4">País</th>

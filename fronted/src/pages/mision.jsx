@@ -10,7 +10,6 @@ export default function Mision() {
         <span className="eyebrow">02 · Misión y visión</span>
         <h2>Descubre cada capítulo de su historia.</h2>
         <p>Un espacio claro para consultar publicaciones, editoriales y el valor de cada edición.</p>
-        <span className="round-mark" aria-hidden="true">✳</span>
       </div>
     </article>
   )
