@@ -526,6 +526,12 @@ function Inicio({
                 <SectionHeading eyebrow="09 · Contacto" title="Escríbenos." detail="¿Tienes una sugerencia para el archivo? Nos encantará leerla." />
                 {contactConfirmationIndex !== null ? (
                   <div className="contact-success" role="status">
+                    <img
+                      className="contact-success-frame"
+                      src={publicAsset('imagenes/contacto-marco-azul.jpg')}
+                      alt=""
+                      aria-hidden="true"
+                    />
                     <h3>¡Gracias por tu mensaje!</h3>
                     <p>Se envió correctamente.</p>
                     <img

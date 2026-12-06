@@ -4911,3 +4911,118 @@ body textarea::placeholder {
   }
 }
 
+.app .contact-card {
+  width: min(100%, 820px);
+  margin-inline: auto;
+  padding: clamp(18px, 2.2vw, 28px);
+}
+
+.app .contact-form {
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.app .contact-form label {
+  gap: 5px;
+  color: #23466c;
+  font-size: 9px;
+}
+
+.app .contact-form input,
+.app .contact-form textarea {
+  border: 1px solid rgba(124, 169, 211, 0.48);
+  border-radius: 12px;
+  color: #173a5d;
+  background: rgba(219, 237, 255, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 4px 12px rgba(76, 125, 174, 0.08);
+  font-size: 11px;
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+}
+
+.app .contact-form input {
+  min-height: 38px;
+  padding: 0 12px;
+}
+
+.app .contact-form textarea {
+  min-height: 82px;
+  padding: 10px 12px;
+}
+
+.app .contact-form input:focus,
+.app .contact-form textarea:focus {
+  border-color: rgba(76, 139, 202, 0.78);
+  outline-color: rgba(105, 166, 225, 0.42);
+}
+
+.app .contact-status {
+  border-color: rgba(124, 169, 211, 0.48);
+  color: #23466c;
+  background: rgba(219, 237, 255, 0.64);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+}
+
+.app .contact-success {
+  position: relative;
+  width: min(100%, 520px);
+  gap: 9px;
+  margin: 14px auto 0;
+  padding: clamp(16px, 2.5vw, 22px);
+  border-color: rgba(124, 169, 211, 0.55);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(218, 237, 255, 0.78), rgba(239, 247, 255, 0.64));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 10px 24px rgba(76, 125, 174, 0.12);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.app .contact-success-frame {
+  position: absolute;
+  top: -18px;
+  right: 8px;
+  z-index: 1;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(124, 169, 211, 0.6);
+  border-radius: 14px;
+  background: rgba(235, 246, 255, 0.72);
+  object-fit: cover;
+  box-shadow: 0 8px 18px rgba(55, 102, 150, 0.2);
+  transform: rotate(4deg);
+  pointer-events: none;
+}
+
+.app .contact-success h3 {
+  color: #1d4c78;
+  font-size: clamp(19px, 2.4vw, 24px);
+}
+
+.app .contact-success p {
+  color: #365b7d;
+  font-size: 12px;
+}
+
+.app .contact-success-image {
+  width: min(100%, 240px);
+  max-height: 220px;
+  border-color: rgba(124, 169, 211, 0.45);
+  border-radius: 13px;
+}
+
+.app .contact-success .pill-button {
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .app .contact-success-frame {
+    top: -14px;
+    right: 5px;
+    width: 54px;
+    height: 54px;
+  }
+}
+
