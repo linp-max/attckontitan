@@ -532,16 +532,20 @@ function Inicio({
                       alt=""
                       aria-hidden="true"
                     />
-                    <h3>¡Gracias por tu mensaje!</h3>
-                    <p>Se envió correctamente.</p>
-                    <img
-                      className="contact-success-image"
-                      src={publicAsset(`imagenes/${encodeURIComponent(contactConfirmationImages[contactConfirmationIndex].filename)}`)}
-                      alt={contactConfirmationImages[contactConfirmationIndex].alt}
-                    />
-                    <button type="button" className="pill-button pill-button-dark" onClick={dismissContactConfirmation}>
-                      OK
-                    </button>
+                    <div className="contact-success-content">
+                      <div className="contact-success-copy">
+                        <h3>¡Gracias por tu mensaje!</h3>
+                        <p>Se envió correctamente.</p>
+                      </div>
+                      <img
+                        className="contact-success-image"
+                        src={publicAsset(`imagenes/${encodeURIComponent(contactConfirmationImages[contactConfirmationIndex].filename)}`)}
+                        alt={contactConfirmationImages[contactConfirmationIndex].alt}
+                      />
+                      <button type="button" className="pill-button pill-button-dark" onClick={dismissContactConfirmation}>
+                        OK
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <>
