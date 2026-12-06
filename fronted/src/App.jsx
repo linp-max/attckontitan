@@ -18,6 +18,23 @@ const FORMSUBMIT_ENDPOINT = FORMSUBMIT_EMAIL
   : ''
 const CONTACT_SUBMISSION_KEY = 'contact-submission-pending'
 const CONTACT_SUBMISSION_MAX_AGE_MS = 5 * 60 * 1000
+const CONTACT_IMAGE_INDEX_KEY = 'contact-confirmation-image-index'
+const contactConfirmationImages = [
+  { filename: 'descargar (40).jpg', alt: 'Imagen de agradecimiento 1' },
+  { filename: 'descargar (39).jpg', alt: 'Imagen de agradecimiento 2' },
+  { filename: 'descargar (38).jpg', alt: 'Imagen de agradecimiento 3' },
+  { filename: 'eren mewger.jpg', alt: 'Imagen de agradecimiento 4' },
+  { filename: 'descargar (37).jpg', alt: 'Imagen de agradecimiento 5' },
+  { filename: 'descargar (36).jpg', alt: 'Imagen de agradecimiento 6' },
+  { filename: 'descargar (35).jpg', alt: 'Imagen de agradecimiento 7' },
+  { filename: 'Cats randoms.jpg', alt: 'Imagen de agradecimiento 8' },
+  { filename: '😼.jpg', alt: 'Imagen de agradecimiento 9' },
+  { filename: 'contacto-10.jpg', alt: 'Imagen de agradecimiento 10' },
+  { filename: 'Johnny Depp (1).jpg', alt: 'Imagen de agradecimiento 11' },
+  { filename: 'descargar (34).jpg', alt: 'Imagen de agradecimiento 12' },
+  { filename: 'descargar (33).jpg', alt: 'Imagen de agradecimiento 13' },
+  { filename: 'IG ornellqx.jpg', alt: 'Imagen de agradecimiento 14' },
+]
 
 const galleryVideos = [
   { src: 'video/murallas.mp4', poster: 'imagenes/banner.jpg' },
@@ -216,22 +233,30 @@ function Inicio({
     correo: '',
     mensaje: '',
   })
-  const [contactStatus, setContactStatus] = useState(() => {
+  const [contactConfirmationIndex, setContactConfirmationIndex] = useState(() => {
     const returnedAfterSubmit = new URLSearchParams(window.location.search).get('contact') === 'sent'
     const submittedAt = Number(window.sessionStorage.getItem(CONTACT_SUBMISSION_KEY))
     const now = Date.now()
     const submissionIsRecent = submittedAt > 0
       && submittedAt <= now
       && now - submittedAt < CONTACT_SUBMISSION_MAX_AGE_MS
+    const storedIndex = Number(window.localStorage.getItem(CONTACT_IMAGE_INDEX_KEY))
 
-    return returnedAfterSubmit && submissionIsRecent
-      ? '¡Gracias por tu mensaje! Se envió correctamente.'
-      : ''
+    if (!returnedAfterSubmit || !submissionIsRecent) return null
+
+    return Number.isInteger(storedIndex) && storedIndex >= 0
+      ? storedIndex % contactConfirmationImages.length
+      : 0
   })
+  const [contactStatus, setContactStatus] = useState('')
 
   useEffect(() => {
     window.sessionStorage.removeItem(CONTACT_SUBMISSION_KEY)
-  }, [])
+    if (contactConfirmationIndex !== null) {
+      const nextIndex = (contactConfirmationIndex + 1) % contactConfirmationImages.length
+      window.localStorage.setItem(CONTACT_IMAGE_INDEX_KEY, String(nextIndex))
+    }
+  }, [contactConfirmationIndex])
 
   function navigateToView(event, view) {
     event.preventDefault()
@@ -252,6 +277,13 @@ function Inicio({
     }
 
     window.sessionStorage.setItem(CONTACT_SUBMISSION_KEY, String(Date.now()))
+  }
+
+  function dismissContactConfirmation() {
+    setContactConfirmationIndex(null)
+    const nextUrl = new URL(window.location.href)
+    nextUrl.searchParams.delete('contact')
+    window.history.replaceState(null, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`)
   }
 
   return (
@@ -492,36 +524,53 @@ function Inicio({
             {activePanel === 'formulario' && (
               <section id="formulario-contacto" className="glass-card contact-card">
                 <SectionHeading eyebrow="09 · Contacto" title="Escríbenos." detail="¿Tienes una sugerencia para el archivo? Nos encantará leerla." />
-                {contactStatus && <p className="contact-status" role="status">{contactStatus}</p>}
-                <form
-                  className="contact-form"
-                  action={FORMSUBMIT_ENDPOINT}
-                  method="POST"
-                  onSubmit={checkContactConfiguration}
-                >
-                  <input type="hidden" name="_subject" value="Nuevo mensaje del catálogo Attack on Titan" />
-                  <input type="hidden" name="_template" value="table" />
-                  <input type="hidden" name="_captcha" value="false" />
-                  <input
-                    type="text"
-                    name="_honey"
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    style={{ display: 'none' }}
-                  />
-                  <input
-                    type="hidden"
-                    name="_next"
-                    value={`${window.location.origin}${window.location.pathname}?contact=sent#formulario-contacto`}
-                  />
-                  <label>Nombre<input name="nombre" aria-label="Nombre" placeholder="Tu nombre" value={contactForm.nombre} onChange={updateContactField} required /></label>
-                  <label>Correo electrónico<input name="email" aria-label="Correo" type="email" placeholder="nombre@correo.com" value={contactForm.correo} onChange={updateContactField} required /></label>
-                  <label className="full-field">Mensaje<textarea name="mensaje" aria-label="Mensaje" placeholder="Cuéntanos qué tienes en mente…" rows="4" value={contactForm.mensaje} onChange={updateContactField} required /></label>
-                  <button type="submit" className="pill-button pill-button-dark">
-                    Enviar mensaje <span aria-hidden="true">↗</span>
-                  </button>
-                </form>
+                {contactConfirmationIndex !== null ? (
+                  <div className="contact-success" role="status">
+                    <h3>¡Gracias por tu mensaje!</h3>
+                    <p>Se envió correctamente.</p>
+                    <img
+                      className="contact-success-image"
+                      src={publicAsset(`imagenes/${encodeURIComponent(contactConfirmationImages[contactConfirmationIndex].filename)}`)}
+                      alt={contactConfirmationImages[contactConfirmationIndex].alt}
+                    />
+                    <button type="button" className="pill-button pill-button-dark" onClick={dismissContactConfirmation}>
+                      OK
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    {contactStatus && <p className="contact-status" role="status">{contactStatus}</p>}
+                    <form
+                      className="contact-form"
+                      action={FORMSUBMIT_ENDPOINT}
+                      method="POST"
+                      onSubmit={checkContactConfiguration}
+                    >
+                      <input type="hidden" name="_subject" value="Nuevo mensaje del catálogo Attack on Titan" />
+                      <input type="hidden" name="_template" value="table" />
+                      <input type="hidden" name="_captcha" value="false" />
+                      <input
+                        type="text"
+                        name="_honey"
+                        aria-hidden="true"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        style={{ display: 'none' }}
+                      />
+                      <input
+                        type="hidden"
+                        name="_next"
+                        value={`${window.location.origin}${window.location.pathname}?contact=sent#formulario-contacto`}
+                      />
+                      <label>Nombre<input name="nombre" aria-label="Nombre" placeholder="Tu nombre" value={contactForm.nombre} onChange={updateContactField} required /></label>
+                      <label>Correo electrónico<input name="email" aria-label="Correo" type="email" placeholder="nombre@correo.com" value={contactForm.correo} onChange={updateContactField} required /></label>
+                      <label className="full-field">Mensaje<textarea name="mensaje" aria-label="Mensaje" placeholder="Cuéntanos qué tienes en mente…" rows="4" value={contactForm.mensaje} onChange={updateContactField} required /></label>
+                      <button type="submit" className="pill-button pill-button-dark">
+                        Enviar mensaje <span aria-hidden="true">↗</span>
+                      </button>
+                    </form>
+                  </>
+                )}
               </section>
             )}
             {activePanel === 'redes-sociales' && (

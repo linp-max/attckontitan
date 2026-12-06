@@ -1244,6 +1244,42 @@ select:focus-visible {
   line-height: 1.45;
 }
 
+.contact-success {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid #a7f3d0;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f0fdf4, #eff6ff);
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(20, 83, 45, 0.1);
+}
+
+.contact-success h3 {
+  margin: 0;
+  color: #14532d;
+  font-size: clamp(21px, 3vw, 29px);
+}
+
+.contact-success p {
+  margin: 0;
+  color: #365447;
+  font-size: 14px;
+}
+
+.contact-success-image {
+  display: block;
+  width: min(100%, 360px);
+  max-height: 320px;
+  border: 1px solid rgba(20, 83, 45, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  object-fit: contain;
+  box-shadow: 0 8px 22px rgba(20, 40, 35, 0.12);
+}
+
 .contact-side {
   display: grid;
   gap: 16px;
