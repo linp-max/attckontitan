@@ -17,10 +17,6 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Formulario de contacto
 
-El formulario envía los mensajes mediante un POST HTML nativo a [FormSubmit](https://formsubmit.co/) para evitar el timeout de la petición AJAX. El CAPTCHA está desactivado y se incluye un campo honeypot oculto para reducir envíos automatizados; esto puede aumentar el spam. Después de enviarlo, FormSubmit regresa al sitio y muestra una tarjeta de confirmación con una imagen; esta solo aparece si la sesión acaba de iniciar un envío. Las imágenes se rotan en orden por navegador en cada envío exitoso. Abrir manualmente la URL de retorno no muestra un éxito falso. Hay un correo destinatario predeterminado en `src/App.jsx`; se puede reemplazar con `VITE_FORMSUBMIT_EMAIL` en `fronted/.env` o en Netlify. Las variables `VITE_*` se incluyen en el JavaScript público del sitio.
+El formulario envía mensajes mediante un POST HTML nativo a Netlify Forms. El formulario está registrado en `index.html` para que Netlify lo detecte durante la compilación, y el formulario React usa el mismo nombre (`contact`) y un campo honeypot para reducir el spam. Tras un envío aceptado, Netlify regresa a la página y muestra una tarjeta de confirmación con una imagen; las imágenes se rotan por navegador y la confirmación no aparece al visitar manualmente la URL. Los envíos se consultan en la sección **Forms** del sitio en Netlify. Las notificaciones por correo se configuran allí por separado.
 
-```env
-VITE_FORMSUBMIT_EMAIL=tu-correo@ejemplo.com
-```
-
-Después de crear o cambiar `.env`, reinicia `npm run dev` para que Vite cargue la variable. Al enviar el primer mensaje, FormSubmit solicitará verificar el correo destinatario; confirma ese mensaje para activar los envíos. En producción, configura la misma variable en el entorno de despliegue y vuelve a compilar la aplicación.
+La recepción real funciona en el sitio desplegado en Netlify; el servidor local de Vite no procesa envíos de Netlify Forms.

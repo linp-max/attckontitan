@@ -10,12 +10,6 @@ import Personajes from './pages/Personajes'
 import OriginMap from './components/OriginMap'
 import { publicAsset } from './utils/publicAsset'
 
-const FORMSUBMIT_EMAIL = (
-  import.meta.env.VITE_FORMSUBMIT_EMAIL || 'yaquelimquintana@gmail.com'
-).trim()
-const FORMSUBMIT_ENDPOINT = FORMSUBMIT_EMAIL
-  ? `https://formsubmit.co/${FORMSUBMIT_EMAIL}`
-  : ''
 const CONTACT_SUBMISSION_KEY = 'contact-submission-pending'
 const CONTACT_SUBMISSION_MAX_AGE_MS = 5 * 60 * 1000
 const CONTACT_IMAGE_INDEX_KEY = 'contact-confirmation-image-index'
@@ -248,8 +242,6 @@ function Inicio({
       ? storedIndex % contactConfirmationImages.length
       : 0
   })
-  const [contactStatus, setContactStatus] = useState('')
-
   useEffect(() => {
     window.sessionStorage.removeItem(CONTACT_SUBMISSION_KEY)
     if (contactConfirmationIndex !== null) {
@@ -269,13 +261,7 @@ function Inicio({
     setContactForm((current) => ({ ...current, [field]: value }))
   }
 
-  function checkContactConfiguration(event) {
-    if (!FORMSUBMIT_ENDPOINT) {
-      event.preventDefault()
-      setContactStatus('Falta configurar el correo destinatario de FormSubmit.')
-      return
-    }
-
+  function markContactSubmission() {
     window.sessionStorage.setItem(CONTACT_SUBMISSION_KEY, String(Date.now()))
   }
 
@@ -549,28 +535,23 @@ function Inicio({
                   </div>
                 ) : (
                   <>
-                    {contactStatus && <p className="contact-status" role="status">{contactStatus}</p>}
                     <form
                       className="contact-form"
-                      action={FORMSUBMIT_ENDPOINT}
+                      name="contact"
+                      action="/?contact=sent#formulario-contacto"
                       method="POST"
-                      onSubmit={checkContactConfiguration}
+                      data-netlify="true"
+                      netlify-honeypot="bot-field"
+                      onSubmit={markContactSubmission}
                     >
-                      <input type="hidden" name="_subject" value="Nuevo mensaje del catálogo Attack on Titan" />
-                      <input type="hidden" name="_template" value="table" />
-                      <input type="hidden" name="_captcha" value="false" />
+                      <input type="hidden" name="form-name" value="contact" />
                       <input
                         type="text"
-                        name="_honey"
+                        name="bot-field"
                         aria-hidden="true"
                         tabIndex={-1}
                         autoComplete="off"
                         style={{ display: 'none' }}
-                      />
-                      <input
-                        type="hidden"
-                        name="_next"
-                        value={`${window.location.origin}${window.location.pathname}?contact=sent#formulario-contacto`}
                       />
                       <label>Nombre<input name="nombre" aria-label="Nombre" placeholder="Tu nombre" value={contactForm.nombre} onChange={updateContactField} required /></label>
                       <label>Correo electrónico<input name="email" aria-label="Correo" type="email" placeholder="nombre@correo.com" value={contactForm.correo} onChange={updateContactField} required /></label>
@@ -605,6 +586,9 @@ function Inicio({
 export default function App() {
   const [adminTab, setAdminTab] = useState('editoriales')
   const [activePanel, setActivePanel] = useState(() => {
+    const returnedAfterContactSubmit = new URLSearchParams(window.location.search).get('contact') === 'sent'
+    if (returnedAfterContactSubmit) return 'formulario'
+
     const targetId = window.location.hash.slice(1)
     if (targetId === 'formulario-contacto') return 'formulario'
     if (targetId === 'administracion') return 'administracion'
