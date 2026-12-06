@@ -538,7 +538,7 @@ function Inicio({
                     <form
                       className="contact-form"
                       name="contact"
-                      action="/?contact=sent#formulario-contacto"
+                      action="/?contact=sent"
                       method="POST"
                       data-netlify="true"
                       netlify-honeypot="bot-field"
