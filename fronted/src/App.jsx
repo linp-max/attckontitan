@@ -216,7 +216,7 @@ function Inicio({
   })
   const [contactStatus, setContactStatus] = useState(() => (
     new URLSearchParams(window.location.search).get('contact') === 'sent'
-      ? '¡Gracias! Tu mensaje se envió correctamente.'
+      ? '¡Gracias por tu mensaje! Se envió correctamente.'
       : ''
   ))
 
