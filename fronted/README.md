@@ -17,7 +17,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Formulario de contacto
 
-El formulario envía los mensajes mediante un POST HTML nativo a [FormSubmit](https://formsubmit.co/) para evitar el timeout de la petición AJAX. El CAPTCHA está desactivado y se incluye un campo honeypot oculto para reducir envíos automatizados; esto puede aumentar el spam. Después de enviarlo, FormSubmit regresa al sitio y muestra la confirmación. Hay un correo destinatario predeterminado en `src/App.jsx`; se puede reemplazar con `VITE_FORMSUBMIT_EMAIL` en `fronted/.env` o en Netlify. Las variables `VITE_*` se incluyen en el JavaScript público del sitio.
+El formulario envía los mensajes mediante un POST HTML nativo a [FormSubmit](https://formsubmit.co/) para evitar el timeout de la petición AJAX. El CAPTCHA está desactivado y se incluye un campo honeypot oculto para reducir envíos automatizados; esto puede aumentar el spam. Después de enviarlo, FormSubmit regresa al sitio y muestra la confirmación solo si la sesión acaba de iniciar un envío; abrir manualmente la URL de retorno no muestra un éxito falso. Hay un correo destinatario predeterminado en `src/App.jsx`; se puede reemplazar con `VITE_FORMSUBMIT_EMAIL` en `fronted/.env` o en Netlify. Las variables `VITE_*` se incluyen en el JavaScript público del sitio.
 
 ```env
 VITE_FORMSUBMIT_EMAIL=tu-correo@ejemplo.com

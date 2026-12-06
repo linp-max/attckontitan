@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import MusicPlayer from './components/MusicPlayer'
@@ -16,6 +16,8 @@ const FORMSUBMIT_EMAIL = (
 const FORMSUBMIT_ENDPOINT = FORMSUBMIT_EMAIL
   ? `https://formsubmit.co/${FORMSUBMIT_EMAIL}`
   : ''
+const CONTACT_SUBMISSION_KEY = 'contact-submission-pending'
+const CONTACT_SUBMISSION_MAX_AGE_MS = 5 * 60 * 1000
 
 const galleryVideos = [
   { src: 'video/murallas.mp4', poster: 'imagenes/banner.jpg' },
@@ -214,11 +216,22 @@ function Inicio({
     correo: '',
     mensaje: '',
   })
-  const [contactStatus, setContactStatus] = useState(() => (
-    new URLSearchParams(window.location.search).get('contact') === 'sent'
+  const [contactStatus, setContactStatus] = useState(() => {
+    const returnedAfterSubmit = new URLSearchParams(window.location.search).get('contact') === 'sent'
+    const submittedAt = Number(window.sessionStorage.getItem(CONTACT_SUBMISSION_KEY))
+    const now = Date.now()
+    const submissionIsRecent = submittedAt > 0
+      && submittedAt <= now
+      && now - submittedAt < CONTACT_SUBMISSION_MAX_AGE_MS
+
+    return returnedAfterSubmit && submissionIsRecent
       ? '¡Gracias por tu mensaje! Se envió correctamente.'
       : ''
-  ))
+  })
+
+  useEffect(() => {
+    window.sessionStorage.removeItem(CONTACT_SUBMISSION_KEY)
+  }, [])
 
   function navigateToView(event, view) {
     event.preventDefault()
@@ -235,7 +248,10 @@ function Inicio({
     if (!FORMSUBMIT_ENDPOINT) {
       event.preventDefault()
       setContactStatus('Falta configurar el correo destinatario de FormSubmit.')
+      return
     }
+
+    window.sessionStorage.setItem(CONTACT_SUBMISSION_KEY, String(Date.now()))
   }
 
   return (
