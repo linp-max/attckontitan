@@ -13,6 +13,7 @@ import { publicAsset } from './utils/publicAsset'
 const CONTACT_SUBMISSION_KEY = 'contact-submission-pending'
 const CONTACT_SUBMISSION_MAX_AGE_MS = 5 * 60 * 1000
 const CONTACT_IMAGE_INDEX_KEY = 'contact-confirmation-image-index'
+const CONTACT_RECEIVER_EMAIL = 'yaquelimquintana@gmail.com'
 const contactConfirmationImages = [
   { filename: 'descargar (40).jpg', alt: 'Imagen de agradecimiento 1' },
   { filename: 'descargar (39).jpg', alt: 'Imagen de agradecimiento 2' },
@@ -537,17 +538,19 @@ function Inicio({
                   <>
                     <form
                       className="contact-form"
-                      name="contact"
-                      action="/?contact=sent"
+                      action={`https://formsubmit.co/${CONTACT_RECEIVER_EMAIL}`}
                       method="POST"
-                      data-netlify="true"
-                      netlify-honeypot="bot-field"
                       onSubmit={markContactSubmission}
                     >
-                      <input type="hidden" name="form-name" value="contact" />
+                      <input type="hidden" name="_subject" value="Nuevo mensaje desde el formulario de contacto" />
+                      <input
+                        type="hidden"
+                        name="_next"
+                        value={`${window.location.origin}/?contact=sent#formulario-contacto`}
+                      />
                       <input
                         type="text"
-                        name="bot-field"
+                        name="_honey"
                         aria-hidden="true"
                         tabIndex={-1}
                         autoComplete="off"

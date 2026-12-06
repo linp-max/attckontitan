@@ -17,6 +17,6 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Formulario de contacto
 
-El formulario envía mensajes mediante un POST HTML nativo a Netlify Forms. El formulario está registrado en `index.html` para que Netlify lo detecte durante la compilación, y el formulario React usa el mismo nombre (`contact`) y un campo honeypot para reducir el spam. Tras un envío aceptado, Netlify regresa a la página y muestra una tarjeta de confirmación con una imagen; las imágenes se rotan por navegador y la confirmación no aparece al visitar manualmente la URL. Los envíos se consultan en la sección **Forms** del sitio en Netlify. Las notificaciones por correo se configuran allí por separado.
+El formulario envía mensajes mediante un POST HTML nativo a FormSubmit (`formsubmit.co`) al correo configurado en `src/App.jsx`. Incluye un campo honeypot para reducir el spam y redirige al sitio después del envío para mostrar una tarjeta de confirmación con una imagen; las imágenes se rotan por navegador y la confirmación no aparece al visitar manualmente la URL.
 
-La recepción real funciona en el sitio desplegado en Netlify; el servidor local de Vite no procesa envíos de Netlify Forms.
+La primera vez que se use el formulario, FormSubmit enviará un correo de verificación al destinatario. Hay que confirmar esa dirección para habilitar la recepción de mensajes.
