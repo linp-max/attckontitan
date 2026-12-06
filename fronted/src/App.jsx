@@ -476,6 +476,7 @@ function Inicio({
             {activePanel === 'formulario' && (
               <section id="formulario-contacto" className="glass-card contact-card">
                 <SectionHeading eyebrow="09 · Contacto" title="Escríbenos." detail="¿Tienes una sugerencia para el archivo? Nos encantará leerla." />
+                {contactStatus && <p className="contact-status" role="status">{contactStatus}</p>}
                 <form
                   className="contact-form"
                   action={FORMSUBMIT_ENDPOINT}
@@ -504,7 +505,6 @@ function Inicio({
                   <button type="submit" className="pill-button pill-button-dark">
                     Enviar mensaje <span aria-hidden="true">↗</span>
                   </button>
-                  {contactStatus && <p className="contact-status" role="status">{contactStatus}</p>}
                 </form>
               </section>
             )}

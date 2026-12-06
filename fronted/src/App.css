@@ -1233,8 +1233,7 @@ select:focus-visible {
 }
 
 .contact-status {
-  grid-column: 1 / -1;
-  margin: 4px 0 0;
+  margin: 16px 0 0;
   padding: 13px 15px;
   border: 1px solid #a7f3d0;
   border-radius: 12px;
