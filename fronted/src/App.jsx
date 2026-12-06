@@ -608,12 +608,15 @@ export default function App() {
     ].includes(targetId) ? targetId : 'inicio'
   })
   const [backgroundIndex, setBackgroundIndex] = useState(0)
+  const [backgroundLoaded, setBackgroundLoaded] = useState(false)
   const [backgroundMuted, setBackgroundMuted] = useState(true)
   const [backgroundError, setBackgroundError] = useState('')
   const backgroundVideoRef = useRef(null)
   const selectedBackground = backgroundVideos[backgroundIndex]
+  const nextBackground = backgroundVideos[(backgroundIndex + 1) % backgroundVideos.length]
 
   function changeBackground() {
+    setBackgroundLoaded(false)
     setBackgroundIndex((current) => (current + 1) % backgroundVideos.length)
     setBackgroundError('')
   }
@@ -695,14 +698,26 @@ export default function App() {
         muted={backgroundMuted}
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         poster={publicAsset('imagenes/banner.jpg')}
         aria-hidden="true"
         tabIndex={-1}
+        onLoadedData={() => setBackgroundLoaded(true)}
         onError={() => setBackgroundError('No se pudo cargar este video de fondo. Prueba con otro fondo.')}
       >
         <source src={publicAsset(selectedBackground.src)} type="video/mp4" />
       </video>
+      {backgroundLoaded && (
+        <video
+          className="page-background-video-preload"
+          src={publicAsset(nextBackground.src)}
+          preload="auto"
+          muted
+          playsInline
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      )}
       <Header onViewChange={handleNavigation} />
       <Inicio
         adminTab={adminTab}
