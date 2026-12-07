@@ -128,7 +128,7 @@ export default function CrudPage({
   }
 
   async function handleDelete(record) {
-    const recordName = record.nombre || record.name || 'este registro'
+    const recordName = record.nombre || record.titulo || record.name || 'este registro'
     const recordId = getRecordId(record)
     if (recordId === null || recordId === undefined) {
       setError('No se puede eliminar este registro porque la respuesta no incluye su identificador.')
@@ -241,7 +241,7 @@ export default function CrudPage({
             <p className="px-5 py-8 text-sm text-[#646b70]">No se encontró ningún registro con ese ID.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] text-left text-sm">
+              <table className="w-full min-w-[760px] text-left text-sm">
                 <thead className="bg-[#faf7f2] text-xs uppercase tracking-wider text-[#646b70]">
                   <tr>
                     {columns.map((column) => (

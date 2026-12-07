@@ -15,6 +15,7 @@ export default function Fabricantes() {
   const [notice, setNotice] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
   const filteredEditoriales = editoriales.filter((editorial) =>
     !searchTerm || String(editorial.ideditorial) === searchTerm
   );
@@ -24,7 +25,7 @@ export default function Fabricantes() {
       const data = await apiRequest(EDITORIAL_ENDPOINT);
       setEditoriales(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error("Error al cargar editoriales:", error);
+      setErrorMessage(error.message || "No se pudieron cargar las editoriales.");
     }
   };
 
@@ -83,11 +84,17 @@ export default function Fabricantes() {
 
   const handleEliminar = async (id) => {
     if (!window.confirm("¿Seguro que deseas eliminar esta editorial?")) return;
+    setNotice("");
+    setErrorMessage("");
+    setDeletingId(id);
     try {
       await apiRequest(`${EDITORIAL_ENDPOINT}/${id}`, { method: "DELETE" });
-      cargarEditoriales();
+      setNotice("Editorial eliminada correctamente.");
+      await cargarEditoriales();
     } catch (error) {
-      console.error("Error al eliminar:", error);
+      setErrorMessage(error.message || "No se pudo eliminar la editorial.");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -258,16 +265,19 @@ export default function Fabricantes() {
                 <td className="py-3 px-4">{ed.fecha_fundacion ? ed.fecha_fundacion.split("T")[0] : ""}</td>
                 <td className="py-3 px-4 text-right space-x-2">
                   <button
+                    type="button"
                     onClick={() => handleEditar(ed)}
                     className="bg-amber-100 text-amber-900 px-3 py-1 rounded-lg text-xs font-semibold hover:bg-amber-200 cursor-pointer"
                   >
                     Editar
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleEliminar(ed.ideditorial)}
-                    className="bg-red-100 text-red-800 px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-200 cursor-pointer"
+                    disabled={deletingId === ed.ideditorial}
+                    className="bg-red-100 text-red-800 px-3 py-1 rounded-lg text-xs font-semibold hover:bg-red-200 cursor-pointer disabled:opacity-60"
                   >
-                    Eliminar
+                    {deletingId === ed.ideditorial ? "Eliminando…" : "Eliminar"}
                   </button>
                 </td>
               </tr>

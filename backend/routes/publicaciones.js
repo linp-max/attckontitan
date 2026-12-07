@@ -5,7 +5,7 @@ const router = express.Router();
 const database = connection.promise();
 
 function getPublicationData(body) {
-  const { titulo, precio_base, fecha_publicacion = null, ideditorial } = body || {};
+  const { titulo, precio_base, fecha_publicacion = null, editorial } = body || {};
 
   if (typeof titulo !== 'string' || titulo.trim() === '') {
     return { error: 'El título de la publicación es obligatorio.' };
@@ -18,8 +18,8 @@ function getPublicationData(body) {
   ) {
     return { error: 'El precio base debe ser un número mayor o igual a cero.' };
   }
-  if (!Number.isSafeInteger(Number(ideditorial)) || Number(ideditorial) < 1) {
-    return { error: 'Debes indicar un identificador de editorial válido.' };
+  if (typeof editorial !== 'string' || editorial.trim() === '') {
+    return { error: 'El nombre de la editorial es obligatorio.' };
   }
   if (fecha_publicacion !== null && typeof fecha_publicacion !== 'string') {
     return { error: 'La fecha de publicación debe ser texto.' };
@@ -30,7 +30,7 @@ function getPublicationData(body) {
   const total = Number((base + iva).toFixed(2));
 
   return {
-    values: [titulo.trim(), base, iva, total, fecha_publicacion || null, Number(ideditorial)],
+    values: [titulo.trim(), base, iva, total, fecha_publicacion || null, editorial.trim()],
   };
 }
 
@@ -44,15 +44,13 @@ function getId(req, res) {
 }
 
 const publicationQuery = `
-  SELECT p.idpublicacion, p.titulo, p.precio_base, p.iva, p.precio_total,
-         p.fecha_publicacion, p.ideditorial, e.nombre AS editorial
-  FROM publicaciones p
-  INNER JOIN editoriales e ON e.ideditorial = p.ideditorial
+  SELECT idpublicacion, titulo, precio_base, iva, precio_total, fecha_publicacion, editorial
+  FROM publicaciones
 `;
 
 router.get('/', async (req, res, next) => {
   try {
-    const [rows] = await database.query(`${publicationQuery} ORDER BY p.idpublicacion`);
+    const [rows] = await database.query(`${publicationQuery} ORDER BY idpublicacion`);
     res.json(rows);
   } catch (error) {
     next(error);
@@ -64,7 +62,7 @@ router.get('/:id', async (req, res, next) => {
   if (id === null) return;
 
   try {
-    const [rows] = await database.execute(`${publicationQuery} WHERE p.idpublicacion = ?`, [id]);
+    const [rows] = await database.execute(`${publicationQuery} WHERE idpublicacion = ?`, [id]);
     if (rows.length === 0) {
       res.status(404).json({ message: 'No se encontró la publicación.' });
       return;
@@ -85,7 +83,7 @@ router.post('/', async (req, res, next) => {
   try {
     const [result] = await database.execute(
       `INSERT INTO publicaciones
-       (titulo, precio_base, iva, precio_total, fecha_publicacion, ideditorial)
+       (titulo, precio_base, iva, precio_total, fecha_publicacion, editorial)
        VALUES (?, ?, ?, ?, ?, ?)`,
       values,
     );
@@ -96,7 +94,7 @@ router.post('/', async (req, res, next) => {
       iva: values[2],
       precio_total: values[3],
       fecha_publicacion: values[4],
-      ideditorial: values[5],
+      editorial: values[5],
     });
   } catch (error) {
     next(error);
@@ -116,7 +114,7 @@ router.put('/:id', async (req, res, next) => {
     const [result] = await database.execute(
       `UPDATE publicaciones
        SET titulo = ?, precio_base = ?, iva = ?, precio_total = ?,
-           fecha_publicacion = ?, ideditorial = ?
+           fecha_publicacion = ?, editorial = ?
        WHERE idpublicacion = ?`,
       [...values, id],
     );
@@ -137,7 +135,7 @@ router.put('/:id', async (req, res, next) => {
       iva: values[2],
       precio_total: values[3],
       fecha_publicacion: values[4],
-      ideditorial: values[5],
+      editorial: values[5],
     });
   } catch (error) {
     next(error);
