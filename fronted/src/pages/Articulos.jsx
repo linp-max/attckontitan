@@ -27,7 +27,7 @@ export default function Articulos() {
         { name: 'fecha_publicacion', label: 'Fecha de publicación', type: 'date', required: true },
       ]}
       columns={[
-        { label: 'ID', render: (record) => record.idpublicacion },
+        { label: 'ID', sticky: true, render: (record) => record.idpublicacion },
         { label: 'Título', render: (record) => record.titulo },
         { label: 'Precio base', render: (record) => record.precio_base == null ? '' : `$${Number(record.precio_base).toFixed(2)}` },
         {

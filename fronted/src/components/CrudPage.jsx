@@ -245,7 +245,12 @@ export default function CrudPage({
                 <thead className="bg-[#faf7f2] text-xs uppercase tracking-wider text-[#646b70]">
                   <tr>
                     {columns.map((column) => (
-                      <th key={column.label} className="px-4 py-3 font-bold">{column.label}</th>
+                      <th
+                        key={column.label}
+                        className={`px-4 py-3 font-bold${column.sticky ? ' crud-sticky-column' : ''}`}
+                      >
+                        {column.label}
+                      </th>
                     ))}
                     <th className="px-4 py-3 text-right font-bold">Acciones</th>
                   </tr>
@@ -254,7 +259,10 @@ export default function CrudPage({
                   {filteredRecords.map((record, index) => (
                     <tr key={getRecordId(record) ?? index}>
                       {columns.map((column) => (
-                        <td key={column.label} className="px-4 py-3 text-[#373e44]">
+                        <td
+                          key={column.label}
+                          className={`px-4 py-3 text-[#373e44]${column.sticky ? ' crud-sticky-column' : ''}`}
+                        >
                           {column.render(record) || '—'}
                         </td>
                       ))}

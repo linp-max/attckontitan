@@ -2013,6 +2013,22 @@ select:focus-visible {
   white-space: nowrap;
 }
 
+.crud-page .crud-sticky-column {
+  position: sticky;
+  left: 0;
+  box-shadow: 1px 0 0 rgba(35, 52, 66, 0.12);
+}
+
+.crud-page th.crud-sticky-column {
+  z-index: 2;
+  background: #faf7f2;
+}
+
+.crud-page td.crud-sticky-column {
+  z-index: 1;
+  background: #fff;
+}
+
 .crud-page-legacy {
   display: grid;
   gap: 18px;
@@ -4590,11 +4606,19 @@ body textarea::placeholder {
   background: var(--theme-table-head);
 }
 
+.app .crud-page thead th.crud-sticky-column {
+  background: var(--theme-table-head);
+}
+
 .app .crud-page tbody,
 .app .crud-page tbody tr,
 .app .crud-page tbody td {
   border-color: var(--glass-border);
   color: var(--theme-text) !important;
+  background: var(--glass);
+}
+
+.app .crud-page tbody td.crud-sticky-column {
   background: var(--glass);
 }
 
