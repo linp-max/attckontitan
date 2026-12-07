@@ -12,6 +12,9 @@ export default function Fabricantes() {
   const [searchInput, setSearchInput] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [searchMessage, setSearchMessage] = useState("");
+  const [notice, setNotice] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [saving, setSaving] = useState(false);
   const filteredEditoriales = editoriales.filter((editorial) =>
     !searchTerm || String(editorial.ideditorial) === searchTerm
   );
@@ -42,10 +45,13 @@ export default function Fabricantes() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSaving(true);
+    setNotice("");
+    setErrorMessage("");
     const datos = { nombre, pais, fecha_fundacion: fechaFundacion };
 
     try {
-      if (editId) {
+      if (editId !== null) {
         await apiRequest(`${EDITORIAL_ENDPOINT}/${editId}`, {
           method: "PUT",
           body: JSON.stringify(datos),
@@ -57,9 +63,12 @@ export default function Fabricantes() {
         });
       }
       limpiarFormulario();
-      cargarEditoriales();
+      setNotice("Se guardó correctamente en la base de datos.");
+      await cargarEditoriales();
     } catch (error) {
-      console.error("Error al guardar editorial:", error);
+      setErrorMessage(error.message || "No se pudo guardar la editorial.");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -112,6 +121,16 @@ export default function Fabricantes() {
         <p className="text-sm text-[#6B7280] mb-6">
           Administra las casas editoriales que publican mangas y guías de Attack on Titan.
         </p>
+        {notice && (
+          <p role="status" className="mb-4 rounded border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-900">
+            {notice}
+          </p>
+        )}
+        {errorMessage && (
+          <p role="alert" className="mb-4 rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+            {errorMessage}
+          </p>
+        )}
 
         <form id="editorial-formulario" onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
@@ -152,9 +171,10 @@ export default function Fabricantes() {
           <div className="md:col-span-3 flex gap-3 pt-2">
             <button
               type="submit"
-              className="bg-[#1b2730] text-[#FAF7F2] px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#2c3d4a] transition cursor-pointer"
+              disabled={saving}
+              className="bg-[#1b2730] text-[#FAF7F2] px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#2c3d4a] transition cursor-pointer disabled:opacity-60"
             >
-              {editId ? "Actualizar Editorial" : "Guardar Editorial"}
+              {saving ? "Guardando…" : editId ? "Actualizar Editorial" : "Guardar Editorial"}
             </button>
             {editId && (
               <button

@@ -118,7 +118,7 @@ export default function CrudPage({
         },
       )
       resetForm()
-      setNotice(isEditing ? 'Registro actualizado correctamente.' : 'Registro creado correctamente.')
+      setNotice('Se guardó correctamente en la base de datos.')
       await loadRecords()
     } catch (requestError) {
       setError(requestError.message || 'No se pudo guardar el registro.')

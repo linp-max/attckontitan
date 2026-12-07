@@ -1254,6 +1254,17 @@ select:focus-visible {
   line-height: 1.45;
 }
 
+.contact-form > .contact-status {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.contact-status-error {
+  border-color: #fecaca;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
 .contact-success {
   display: grid;
   justify-items: center;
@@ -4972,6 +4983,12 @@ body textarea::placeholder {
   background: rgba(219, 237, 255, 0.64);
   -webkit-backdrop-filter: blur(14px) saturate(135%);
   backdrop-filter: blur(14px) saturate(135%);
+}
+
+.app .contact-status-error {
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #991b1b;
+  background: rgba(254, 226, 226, 0.78);
 }
 
 .app .contact-success {

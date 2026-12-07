@@ -17,6 +17,4 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Formulario de contacto
 
-El formulario envía mensajes mediante un POST HTML nativo a FormSubmit (`formsubmit.co`) al correo configurado en `src/App.jsx`. Incluye un campo honeypot para reducir el spam y redirige al sitio después del envío para mostrar una tarjeta de confirmación con una imagen; las imágenes se rotan por navegador y la confirmación no aparece al visitar manualmente la URL.
-
-La primera vez que se use el formulario, FormSubmit enviará un correo de verificación al destinatario. Hay que confirmar esa dirección para habilitar la recepción de mensajes.
+El formulario envía mensajes mediante POST a Formspree (`https://formspree.io/f/xoevdvzb`) y usa su respuesta JSON para mostrar una confirmación o un error en el sitio. Incluye un campo honeypot para reducir el spam; las imágenes de confirmación se rotan por navegador.

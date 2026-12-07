@@ -10,10 +10,8 @@ import Personajes from './pages/Personajes'
 import OriginMap from './components/OriginMap'
 import { publicAsset } from './utils/publicAsset'
 
-const CONTACT_SUBMISSION_KEY = 'contact-submission-pending'
-const CONTACT_SUBMISSION_MAX_AGE_MS = 5 * 60 * 1000
+const CONTACT_FORM_ENDPOINT = 'https://formspree.io/f/xoevdvzb'
 const CONTACT_IMAGE_INDEX_KEY = 'contact-confirmation-image-index'
-const CONTACT_RECEIVER_EMAIL = 'yaquelimquintana@gmail.com'
 const contactConfirmationImages = [
   { filename: 'descargar (40).jpg', alt: 'Imagen de agradecimiento 1' },
   { filename: 'descargar (39).jpg', alt: 'Imagen de agradecimiento 2' },
@@ -228,23 +226,10 @@ function Inicio({
     correo: '',
     mensaje: '',
   })
-  const [contactConfirmationIndex, setContactConfirmationIndex] = useState(() => {
-    const returnedAfterSubmit = new URLSearchParams(window.location.search).get('contact') === 'sent'
-    const submittedAt = Number(window.sessionStorage.getItem(CONTACT_SUBMISSION_KEY))
-    const now = Date.now()
-    const submissionIsRecent = submittedAt > 0
-      && submittedAt <= now
-      && now - submittedAt < CONTACT_SUBMISSION_MAX_AGE_MS
-    const storedIndex = Number(window.localStorage.getItem(CONTACT_IMAGE_INDEX_KEY))
-
-    if (!returnedAfterSubmit || !submissionIsRecent) return null
-
-    return Number.isInteger(storedIndex) && storedIndex >= 0
-      ? storedIndex % contactConfirmationImages.length
-      : 0
-  })
+  const [contactConfirmationIndex, setContactConfirmationIndex] = useState(null)
+  const [contactSubmitting, setContactSubmitting] = useState(false)
+  const [contactError, setContactError] = useState('')
   useEffect(() => {
-    window.sessionStorage.removeItem(CONTACT_SUBMISSION_KEY)
     if (contactConfirmationIndex !== null) {
       const nextIndex = (contactConfirmationIndex + 1) % contactConfirmationImages.length
       window.localStorage.setItem(CONTACT_IMAGE_INDEX_KEY, String(nextIndex))
@@ -262,8 +247,35 @@ function Inicio({
     setContactForm((current) => ({ ...current, [field]: value }))
   }
 
-  function markContactSubmission() {
-    window.sessionStorage.setItem(CONTACT_SUBMISSION_KEY, String(Date.now()))
+  async function submitContactForm(event) {
+    event.preventDefault()
+    setContactError('')
+    setContactSubmitting(true)
+
+    try {
+      const response = await fetch(CONTACT_FORM_ENDPOINT, {
+        method: 'POST',
+        body: new FormData(event.currentTarget),
+        headers: { Accept: 'application/json' },
+      })
+
+      if (!response.ok) {
+        setContactError('No pudimos enviar tu mensaje. Inténtalo de nuevo.')
+        return
+      }
+
+      const storedIndex = Number(window.localStorage.getItem(CONTACT_IMAGE_INDEX_KEY))
+      const imageIndex = Number.isInteger(storedIndex) && storedIndex >= 0
+        ? storedIndex % contactConfirmationImages.length
+        : 0
+
+      setContactForm({ nombre: '', correo: '', mensaje: '' })
+      setContactConfirmationIndex(imageIndex)
+    } catch {
+      setContactError('No se pudo conectar con el servicio. Revisa tu conexión e inténtalo de nuevo.')
+    } finally {
+      setContactSubmitting(false)
+    }
   }
 
   function dismissContactConfirmation() {
@@ -538,29 +550,25 @@ function Inicio({
                   <>
                     <form
                       className="contact-form"
-                      action={`https://formsubmit.co/${CONTACT_RECEIVER_EMAIL}`}
+                      action={CONTACT_FORM_ENDPOINT}
                       method="POST"
-                      onSubmit={markContactSubmission}
+                      onSubmit={submitContactForm}
                     >
                       <input type="hidden" name="_subject" value="Nuevo mensaje desde el formulario de contacto" />
                       <input
-                        type="hidden"
-                        name="_next"
-                        value={`${window.location.origin}/?contact=sent#formulario-contacto`}
-                      />
-                      <input
                         type="text"
-                        name="_honey"
+                        name="_gotcha"
                         aria-hidden="true"
                         tabIndex={-1}
                         autoComplete="off"
                         style={{ display: 'none' }}
                       />
-                      <label>Nombre<input name="nombre" aria-label="Nombre" placeholder="Tu nombre" value={contactForm.nombre} onChange={updateContactField} required /></label>
-                      <label>Correo electrónico<input name="email" aria-label="Correo" type="email" placeholder="nombre@correo.com" value={contactForm.correo} onChange={updateContactField} required /></label>
+                      <label>Nombre<input name="nombre" aria-label="Nombre" autoComplete="name" placeholder="Tu nombre" value={contactForm.nombre} onChange={updateContactField} required /></label>
+                      <label>Correo electrónico<input name="email" aria-label="Correo" type="email" autoComplete="email" placeholder="nombre@correo.com" value={contactForm.correo} onChange={updateContactField} required /></label>
                       <label className="full-field">Mensaje<textarea name="mensaje" aria-label="Mensaje" placeholder="Cuéntanos qué tienes en mente…" rows="4" value={contactForm.mensaje} onChange={updateContactField} required /></label>
-                      <button type="submit" className="pill-button pill-button-dark">
-                        Enviar mensaje <span aria-hidden="true">↗</span>
+                      {contactError && <p className="contact-status contact-status-error" role="alert">{contactError}</p>}
+                      <button type="submit" className="pill-button pill-button-dark" disabled={contactSubmitting}>
+                        {contactSubmitting ? 'Enviando…' : 'Enviar mensaje'} <span aria-hidden="true">↗</span>
                       </button>
                     </form>
                   </>
